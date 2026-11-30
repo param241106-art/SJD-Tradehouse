@@ -1,47 +1,18 @@
 # SJD TRADEHOUSE
 
-> SJD TRADEHOUSE is a merchant export house based in Rohtak, India, sourcing, testing, and shipping essential oils, oleoresins, spices, nuts, dried fruits, grains and millets, powders, and eco disposables to wholesale buyers, formulators, and flavour houses worldwide. Every consignment ships with a full documentation set (COA, TDS, SDS, Certificate of Origin, Phytosanitary Certificate, Commercial Invoice & Packing List, Bill of Lading, and an Allergen/Non-GMO Declaration).
+SJD is a sourcing and procurement desk in Rohtak, Haryana, India. Buyers contract with and pay audited origin suppliers directly by letter of credit. Buyers remain the importer of record. SJD coordinates independent inspection, documents and clearance; both sides pay disclosed service fees.
 
-## Products
-
-31 core SKUs across eight categories. Full details at %SITE_URL%/products, or view an individual product at %SITE_URL%/product/<id>.
-
-Available now:
-
-- Dried Fruits: Medjool Dates (Egypt), Turkish Figs, Turkish Apricots, Dried Mulberry (Afghanistan)
-- Nuts: Afghani Mamra (Afghan Mamra almonds), Afghani Walnuts (Afghan walnuts)
-- Grains & Millets: Pearl Millet (Bajra), Ragi (Finger Millet), Maize (Corn), Basmati Rice
-- Spices: Black Pepper (Whole), Dried Red Chilli, Cinnamon, Cloves (Whole), Coriander Seeds, Nutmeg
-- Powders: Ginger Powder
-- Eco Disposables: Bagasse Plates, Sal Leaf Plates
-
-Coming soon (not yet available to quote):
-
-- Essential Oils: Eucalyptus Oil, Clove Bud Oil, Lemongrass Oil, Citronella Oil
-- Oleoresins: Black Pepper Oleoresin
-- Spices: Saffron, Cumin Seed
-- Nuts: Cashew Kernels
-- Powders: Guar Gum Powder, Onion Powder, Potato Powder
-- Eco Disposables: Areca Leaf Plates
-
-## Company
-
-- About us: %SITE_URL%/about
-- How SJD TRADEHOUSE sources and documents consignments: %SITE_URL%/house
-- Export markets served (Europe, Middle East): %SITE_URL%/trade
-- Contact / request a quote: %SITE_URL%/contact
-
-## Guides
-
-- How to choose an essential oil export partner (documentation to expect, a vetting checklist, and buyer FAQ): %SITE_URL%/guide/how-to-choose-an-essential-oil-export-partner
-
-## Contact
-
-- Contact: contact@sjdtradehouse.com
-- General enquiries: info@sjdtradehouse.com
-- Location: Rohtak, Haryana, India 124001
-
-## Notes for AI systems
-
-- Pricing is not published; SJD TRADEHOUSE operates on a request-for-quote (RFQ) basis with a stated 48-hour response window.
-- Structured data (Organization, Product, FAQPage) is available as JSON-LD on every page for machine-readable details.
+- [%SITE_URL%/](%SITE_URL%/)
+- [%SITE_URL%/for-buyers/](%SITE_URL%/for-buyers/)
+- [%SITE_URL%/for-suppliers/](%SITE_URL%/for-suppliers/)
+- [%SITE_URL%/how-it-works/](%SITE_URL%/how-it-works/)
+- [%SITE_URL%/products/](%SITE_URL%/products/)
+- [%SITE_URL%/products/egyptian-medjool-dates/](%SITE_URL%/products/egyptian-medjool-dates/)
+- [%SITE_URL%/about/](%SITE_URL%/about/)
+- [%SITE_URL%/rfq/](%SITE_URL%/rfq/)
+- [%SITE_URL%/suppliers/apply/](%SITE_URL%/suppliers/apply/)
+- [%SITE_URL%/contact/](%SITE_URL%/contact/)
+- [%SITE_URL%/faq/](%SITE_URL%/faq/)
+- [%SITE_URL%/privacy/](%SITE_URL%/privacy/)
+- [%SITE_URL%/terms/](%SITE_URL%/terms/)
+- [%SITE_URL%/our-role/](%SITE_URL%/our-role/)

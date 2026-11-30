@@ -1,0 +1,5 @@
+[functions.submit-enquiry]
+verify_jwt = false
+
+[functions.retry-enquiry-emails]
+verify_jwt = false

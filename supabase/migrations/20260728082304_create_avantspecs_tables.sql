@@ -2,7 +2,7 @@
 # Create SJD TRADEHOUSE lead-capture tables (single-tenant, no auth)
 
 1. New Tables
-- `rfq_submissions` — stores Order Portal (Request for Quote) submissions.
+- `rfq_submissions` — stores Request for quotation submissions.
   Columns: id, reference, products (text[]), volume, incoterm, port,
   company, country, contact_name, email, phone, notes, created_at.
 - `contact_submissions` — stores contact form submissions.

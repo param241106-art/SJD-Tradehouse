@@ -1,19 +1,40 @@
-/** Absolute site origin + base path, no trailing slash. Set at build time
- * from the SITE_URL environment variable (see vite.config.ts). */
-export const SITE_URL: string = (
-  import.meta.env.VITE_SITE_URL ?? 'https://sjdtradehouse.com'
-).replace(/\/$/, '');
-
-export const CONTACT = {
-  salesEmail: 'contact@sjdtradehouse.com',
-  supportEmail: 'info@sjdtradehouse.com',
-  phoneUae: { display: '+971 58 592 7251', tel: '+971585927251' },
-  phoneIndia: { display: '+91 99960 64220', tel: '+919996064220' },
-  whatsapp: 'https://wa.me/971585927251',
-  city: 'Rohtak, India 124001',
-} as const;
-
-/** Resolve a public/ asset path ("/images/x.jpg") against the deploy base. */
-export function asset(path: string): string {
-  return `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
+export const SITE_URL = (
+  import.meta.env.VITE_SITE_URL || "https://sjdtradehouse.com"
+).replace(/\/$/, "");
+export const asset = (path: string) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`;
+export const href = (path: string) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`;
+export function currentPath() {
+  const base = import.meta.env.BASE_URL;
+  let path = window.location.pathname;
+  if (base !== "/" && path.startsWith(base))
+    path = "/" + path.slice(base.length);
+  return path === "/" ? "/" : path.replace(/\/+$/, "") + "/";
+}
+export function track(event: string) {
+  window.plausible?.(event, { props: { page: currentPath() } });
+}
+export function startAnalytics() {
+  const scriptUrl = import.meta.env.VITE_PLAUSIBLE_SCRIPT_URL;
+  if (!scriptUrl || !/^https:\/\//.test(scriptUrl)) return;
+  window.plausible =
+    window.plausible ||
+    Object.assign(
+      function (...args: unknown[]) {
+        window.plausible!.q!.push(args);
+      },
+      { q: [] as unknown[][] },
+    );
+  window.plausible.init =
+    window.plausible.init ||
+    ((options) => {
+      window.plausible!.o = options || {};
+    });
+  window.plausible.init({ formSubmissions: false, outboundLinks: false });
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = scriptUrl;
+  script.dataset.domain = new URL(SITE_URL).hostname;
+  document.head.appendChild(script);
 }

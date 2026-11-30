@@ -1,0 +1,152 @@
+[
+  {
+    "page": "/",
+    "items": [
+      "[[last order date]]",
+      "[[grade / size]]",
+      "[[packing]]"
+    ]
+  },
+  {
+    "page": "/for-buyers/",
+    "items": [
+      "[[lead time in weeks]]"
+    ]
+  },
+  {
+    "page": "/for-suppliers/",
+    "items": [
+      "[[confirm the checks listed here]]",
+      "[[accepted schemes]]"
+    ]
+  },
+  {
+    "page": "/how-it-works/",
+    "items": [
+      "[[Confirm sampling plan, methods, limits and acceptance criteria with the inspection agency]]",
+      "[[confirmed independent agency]]",
+      "Fumigation certificate [[if required]]",
+      "Health certificate [[if required]]",
+      "CIF insurance document [[confirm LC requirements]]"
+    ]
+  },
+  {
+    "page": "/products/",
+    "items": [
+      "[[grade / size]]",
+      "[[packing]]",
+      "[[confirm approved Egyptian Medjool supplier list]]"
+    ]
+  },
+  {
+    "page": "/products/egyptian-medjool-dates/",
+    "items": [
+      "[[Nhava Sheva / Mundra]]",
+      "[[origin region]]",
+      "[[grade]]",
+      "[[g/fruit or count/kg]]",
+      "[[moisture specification]]",
+      "[[carton weight and inner pack]]",
+      "[[shelf life]]",
+      "[[storage conditions]]",
+      "[[harvest window; confirm Sep–Nov]]",
+      "[[confirm LC at sight]]",
+      "[[lead time from LC opening]]",
+      "[[Confirm sampling plan, test methods and acceptance limits with inspection agency]]",
+      "Fumigation certificate [[if required]]",
+      "Health certificate [[if required]]",
+      "CIF insurance document [[confirm LC requirements]]"
+    ]
+  },
+  {
+    "page": "/about/",
+    "items": [
+      "[[Founder photo]]",
+      "[[Founder name]]",
+      "[[Founder biography and preferred presentation]]",
+      "[[Full Rohtak correspondence address]]",
+      "[[legal entity name]]",
+      "[[founding date]]",
+      "[[CIN, if applicable]]",
+      "[[SJD IEC, if held]]",
+      "[[GSTIN]]",
+      "[[Udyam registration, if held]]",
+      "[[SJD FSSAI licence, if held]]",
+      "[[certificates held, issuer and number; or none]]"
+    ]
+  },
+  {
+    "page": "/rfq/",
+    "items": [
+      "[[reply time in working days]]"
+    ]
+  },
+  {
+    "page": "/suppliers/apply/",
+    "items": [
+      "[[reply time in working days]]"
+    ]
+  },
+  {
+    "page": "/contact/",
+    "items": [
+      "[[Confirm India desk phone label]]",
+      "[[Confirm WhatsApp contact role and location]]",
+      "[[Full Rohtak address]]",
+      "[[working hours and time zone]]"
+    ]
+  },
+  {
+    "page": "/faq/",
+    "items": [
+      "[[confirmed supplier audit criteria]]",
+      "[[lead time in weeks]]",
+      "[[Nhava Sheva / Mundra — confirm port]]"
+    ]
+  },
+  {
+    "page": "/privacy/",
+    "items": [
+      "[[policy effective date]]",
+      "[[legal entity name]]",
+      "[[legal entity and grievance contact details]]",
+      "[[confirm hosting, Supabase region, email and spam protection providers]]",
+      "[[retention period and deletion procedure]]",
+      "[[confirm provider regions and transfer arrangements]]",
+      "[[grievance response period]]",
+      "[[confirm process]]",
+      "[[confirm final privacy operations and legal review]]"
+    ]
+  },
+  {
+    "page": "/terms/",
+    "items": [
+      "[[policy effective date]]",
+      "[[legal entity name]]",
+      "[[full registered address]]",
+      "[[confirm governing law and jurisdiction]]",
+      "[[Complete legal entity, address, effective date, jurisdiction and legal review before launch]]"
+    ]
+  },
+  {
+    "page": "/thank-you/ — successful submission and matching autoresponder",
+    "items": [
+      "[[reply time in working days]]"
+    ]
+  },
+  {
+    "page": "Shared configuration and optional assets",
+    "items": [
+      "[[Supabase project and form endpoint]]",
+      "[[Verified email sender and Resend secret]]",
+      "[[Turnstile site and secret keys]]",
+      "[[Plausible site script URL and event goals]]",
+      "[[Operational owner for email failures and bounces]]",
+      "[[Final privacy version and retention/deletion process]]",
+      "[[Redacted inspection report and CHA checklist — hidden until supplied]]",
+      "[[Authentic packing-house, carton and inspection photos — optional]]",
+      "[[Any future categories to collect interest in — not a live catalogue]]",
+      "[[Actual supplier audit evidence before launch]]"
+    ]
+  }
+]

@@ -1,0 +1,1242 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SJD Tradehouse — Redesign review</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6f0;color:#12291d;font:16px/1.7 Arial,sans-serif}header{background:#12291d;color:#f8f6f0;padding:65px max(24px,calc((100vw - 1120px)/2))}header p{color:#d8b66e;letter-spacing:.12em;font-size:12px;text-transform:uppercase}h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.15}h1{font-size:clamp(38px,5vw,62px);margin:15px 0}h2{font-size:34px;margin:0 0 24px}h3{font-size:24px}main{max-width:1120px;margin:auto;padding:40px 24px 80px}section{padding:42px 0;border-bottom:1px solid #d9ddd4}nav{display:flex;flex-wrap:wrap;gap:12px 25px;padding-bottom:30px}a{color:inherit;text-underline-offset:4px}.lead{font-size:19px;max-width:850px}.notice{background:#eee8d6;border-left:4px solid #b8954e;padding:22px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}.wire{padding:20px;border:1px solid #a5afa0;background:#fff}.wire h3{margin:0 0 15px}.wire-block{padding:16px 12px;border:1px solid #abb3a7;background:#eff1eb;text-align:center;font-size:13px;margin:8px 0}.wire-block.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wire-block.split span{padding:18px 6px;border:1px dashed #a2ac9c;background:#fafaf7}.swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:15px}.swatch{padding:18px 12px;min-height:120px;display:flex;flex-direction:column;justify-content:end;font-size:13px;border:1px solid #d9ddd4}.swatch strong{font-size:16px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;background:#fffefa}th,td{padding:13px 16px;text-align:left;border:1px solid #d9ddd4;vertical-align:top}th{background:#edf0e8}td a{font-weight:bold}details{background:#fffefa;border:1px solid #d9ddd4;margin:12px 0;padding:18px}summary{cursor:pointer;font-weight:700}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.8 Arial,sans-serif;color:#344a39}code{font:13px/1.6 monospace;overflow-wrap:anywhere}.sitemap{columns:2;padding-left:20px}.sitemap li{padding:5px 0}.sitemap code{display:block}.shot{width:100%;height:auto;border:1px solid #d9ddd4}.placeholder-list li{overflow-wrap:anywhere;margin:8px 0}.small{font-size:13px;color:#58625b}.checks{display:grid;grid-template-columns:1fr 1fr;gap:20px}.check{border:1px solid #c6d0bc;padding:24px}.check h3{margin:0 0 15px}.pass{color:#315c24;font-weight:bold}.pending{color:#7f531d;font-weight:bold}.button{display:inline-block;padding:12px 20px;background:#12291d;color:#f8f6f0;text-decoration:none;margin-right:12px}.field-demo{background:white;border:1px solid #a8b5a4;padding:13px;width:100%;max-width:400px}.card{padding:25px;background:#edf0e8;border:1px solid #d9ddd4}.links li{margin-bottom:12px}@media(max-width:650px){.grid,.checks{grid-template-columns:1fr}.sitemap{columns:1}.swatches{grid-template-columns:1fr 1fr}header{padding:40px 24px}main{padding-inline:20px}h2{font-size:29px}.table-wrap{margin-inline:-6px}}
+</style></head><body><header><p>SJD TRADEHOUSE / DESIGN & BUILD REVIEW / 30 NOVEMBER 2026</p><h1>A clearer route<br>from origin to India.</h1><div class="lead">A complete website rewrite, responsive interface and enquiry backend in the existing React, TypeScript and Vite project.</div></header><main>
+<nav><a href="#business">Business & decisions</a><a href="#structure">Sitemap & wireframes</a><a href="#system">Design system</a><a href="#copy">Final copy</a><a href="#qa">QA evidence</a><a href="#placeholders">Remaining facts</a></nav>
+<p class="notice"><strong>Deployment uses GitHub Pages.</strong> Check the <a href="https://github.com/param241106-art/SJD-Tradehouse/actions">deployment workflow</a> for the current published commit. The backend is implemented and locally tested. Live desk-email and autoresponder delivery still require the Supabase, email-service and Turnstile account configuration. Business placeholders remain visible. Production HTTP redirects and analytics require activation. Follow the <a href="SETUP.md">service setup and launch guide</a> to activate delivery to contact@sjdtradehouse.com.</p>
+<section id="business"><h2>The business in five lines.</h2><ol><li>SJD is a sourcing and procurement desk based in Rohtak, Haryana, India.</li><li>It connects Indian food buyers with audited origin suppliers, starting with Egyptian Medjool dates.</li><li>The buyer contracts directly with the supplier and remains the importer of record.</li><li>The buyer pays the supplier by LC; SJD coordinates the deal without taking title or handling the goods payment.</li><li>Both sides pay separately disclosed service fees, agreed in writing before the order.</li></ol><h3>Decisions that resolve the brief.</h3><ul><li>The detailed supplier fee schedule prevails: half at LC opening and half at loading. A statement that all fees are earned only after shipment would conflict with that schedule.</li><li>A passing inspection certificate is required by the LC. Bank payment is described in terms of compliant documents, not an absolute promise that the bank can guarantee product quality.</li><li>Fumigation and health certificates are marked conditional pending the CHA’s consignment-specific advice. The specification and inspection limits remain placeholders.</li><li>Egyptian Medjool is the only named current product. The second catalogue card is a generic request route, not a claim of additional live stock or categories.</li><li>The first Medjool product and the approved-supplier list still need documentary confirmation before public launch. No supplier name or credential was invented.</li><li>The retired guide URL appears only in redirect configuration. That is necessary to fulfil the requested legacy redirect.</li><li>The existing host cannot emit custom 301s. Compatible-host rules, an optional proxy Worker and visitor fallback pages are included.</li><li>The deadline, response promise, founders, registrations and legal operations are visibly unresolved. An email address alone does not activate a delivery provider.</li></ul></section>
+<section id="structure"><h2>Sitemap and wireframes.</h2><ul class="sitemap"><li><code>/</code> Medjool Dates Sourcing for India</li><li><code>/for-buyers/</code> For Indian Food Import Buyers</li><li><code>/for-suppliers/</code> Supply Food to Indian Buyers</li><li><code>/how-it-works/</code> How Food Sourcing Works</li><li><code>/products/</code> Bulk Medjool Dates from Egypt</li><li><code>/products/egyptian-medjool-dates/</code> Egyptian Medjool Dates for India</li><li><code>/about/</code> About Our Rohtak Sourcing Desk</li><li><code>/rfq/</code> Request a Bulk Dates Quote</li><li><code>/suppliers/apply/</code> Become an Origin Supplier</li><li><code>/contact/</code> Contact the Rohtak Trade Desk</li><li><code>/faq/</code> Dates Import &amp; Sourcing FAQ</li><li><code>/privacy/</code> Privacy Policy</li><li><code>/terms/</code> Terms of Use</li><li><code>/our-role/</code> Our Role &amp; Disclosed Fees</li></ul><p class="small">Utility routes: /thank-you/ and /404/, both excluded from search indexing. The header and footer use the same six primary labels.</p><div class="grid"><article class="wire"><h3>Home</h3><div class="wire-block "><span>Desk contact / logo / primary navigation</span></div><div class="wire-block split"><span>Headline + buyer & supplier CTAs</span><span>Real date photograph + inspection note</span></div><div class="wire-block "><span>Four trust points</span></div><div class="wire-block "><span>Switchable Ramadan deadline banner</span></div><div class="wire-block split"><span>Buying problem</span><span>Three practical safeguards</span></div><div class="wire-block split"><span>Featured product photo</span><span>Specification preview + CIF quote</span></div><div class="wire-block "><span>Eight-step process timeline</span></div><div class="wire-block split"><span>For buyers</span><span>For suppliers</span></div><div class="wire-block "><span>Transparent fee split</span></div><div class="wire-block "><span>Five FAQs / final quote CTA / footer / mobile CTA</span></div></article><article class="wire"><h3>For buyers</h3><div class="wire-block "><span>Page introduction</span></div><div class="wire-block split"><span>Landed-cost explanation</span><span>Buyer safeguards</span></div><div class="wire-block "><span>IEC / food import licence / LC bank</span></div><div class="wire-block "><span>Full eight-step process</span></div><div class="wire-block "><span>Expected delivery timeline placeholder</span></div><div class="wire-block "><span>Fee milestones</span></div><div class="wire-block "><span>Five buyer FAQs / RFQ CTA</span></div></article><article class="wire"><h3>Medjool product</h3><div class="wire-block "><span>Breadcrumbs</span></div><div class="wire-block split"><span>Product photograph</span><span>Product, MOQ, CIF terms, quote</span></div><div class="wire-block split"><span>Specification context</span><span>Full specification table</span></div><div class="wire-block split"><span>Inspection scope</span><span>Document set</span></div><div class="wire-block "><span>India label and shelf-life note</span></div><div class="wire-block "><span>Product-prefilled three-stage RFQ</span></div></article><article class="wire"><h3>Request a quote</h3><div class="wire-block "><span>Clear RFQ introduction</span></div><div class="wire-block split"><span>Requirement guide</span><span>1. Product / grade / quantity / destination</span></div><div class="wire-block "><span>2. Business / contact / import credentials</span></div><div class="wire-block "><span>3. Review / notes / consent / Turnstile</span></div><div class="wire-block "><span>Server validation / stored reference</span></div><div class="wire-block "><span>Thank-you reference + matching autoresponder</span></div><div class="wire-block "><span>Mobile: form before supporting guidance</span></div></article></div></section>
+<section id="system"><h2>Design system.</h2><div class="swatches"><div class="swatch" style="background:#12291d;color:#f8f6f0"><strong>Deep green</strong>#12291D</div><div class="swatch" style="background:#d8b66e"><strong>Gold</strong>#D8B66E</div><div class="swatch" style="background:#f8f6f0"><strong>Warm off-white</strong>#F8F6F0</div><div class="swatch" style="background:#58625b;color:#fff"><strong>Neutral grey</strong>#58625B</div><div class="swatch" style="background:#edf0e8"><strong>Green tint</strong>#EDF0E8</div></div><div class="table-wrap"><table><thead><tr><th>Element</th><th>Specification</th></tr></thead><tbody><tr><td>Heading type</td><td>Locally hosted Fraunces; weight 450. H1 approximately 43–77 px; H2 32–50 px; H3 18–26 px. Responsive rem sizing.</td></tr><tr><td>Body and controls</td><td>Locally hosted Manrope. Body 16 px; inputs 16 px; regular labels and buttons at least 14 px; secondary notes 12–13 px.</td></tr><tr><td>Buttons</td><td>Green primary, gold on dark sections, bordered secondary. Minimum 44 px control targets; 49–52 px main buttons. Visible keyboard outline.</td></tr><tr><td>Fields</td><td>Persistent labels, inline errors, native input types, visible required/optional wording, review step, consent and server-backed validation.</td></tr><tr><td>Cards and tables</td><td>Thin rules, 3 px corners, restrained tinted backgrounds. Product specs use semantic row headers and captions.</td></tr><tr><td>Icons</td><td>Lucide line icons. Functional links have accessible names; labels carry the meaning.</td></tr><tr><td>Layout</td><td>Max-width 1240 px, 20 px mobile gutters, 360/768/1280 checks. Sticky mobile Quote · WhatsApp · Call.</td></tr></tbody></table></div><h3>Measured colour contrast</h3><ul><li>Gold on green: <strong>7.96:1</strong></li><li>Green on off-white: <strong>14.28:1</strong></li><li>Body grey on off-white: <strong>5.87:1</strong></li><li>Gold on off-white (decorative only): <strong>1.79:1</strong></li></ul><p>Gold on deep green passes WCAG AA for normal text. Gold on off-white is reserved for decorative elements. The neutral body text and green headings pass AA.</p><div class="grid"><div class="card"><h3>Button and field samples</h3><p><span class="button">Request a quote</span></p><label>Grade / size<br><div class="field-demo">Your required grade</div></label></div><div class="card"><h3>Card content pattern</h3><p>Product name, origin, status, grade, pack and a specific quote action. Operational claims always have visible context.</p></div></div></section>
+<section><h2>Headline and tagline options.</h2><p><strong>Implemented hero:</strong> Good dates. Clear terms. Direct from origin.</p><ol><li>Medjool dates from origin. Every container checked.</li><li>Your next dates container, sourced with clarity.</li><li>Buy from the packer. Keep the import under control.</li></ol><p><strong>Recommended tagline:</strong> Sourced at origin. Checked before it ships.</p><ol><li>Your sourcing desk, from origin to clearance.</li><li>Origin-direct food sourcing. Clearly coordinated.</li><li>Direct supply. Independent checks. Disclosed fees.</li></ol></section>
+<section id="copy"><h2>Final copy, metadata and image text.</h2><p>These are exported from the rendered pages. Bracketed values are intentionally unfinished. All titles are ≤60 characters and descriptions ≤155 characters. Each page has its own share image.</p><details><summary>/ — Medjool Dates Sourcing for India | SJD Tradehouse</summary><p><strong>Meta title (49):</strong> Medjool Dates Sourcing for India | SJD Tradehouse</p><p><strong>Meta description (129):</strong> Source Egyptian Medjool dates from audited packers. Independent inspection, LC payment and one contact from enquiry to clearance.</p><pre>FROM EGYPTIAN PACKERS. FOR INDIAN BUYERS.
+
+Good dates.
+Clear terms.
+Direct from origin.
+
+Source Egyptian Medjool dates from audited packers. Independently inspected before loading. One point of contact through customs clearance.
+
+Request a quote
+Supply to India
+20 metric tonne (MT) containers
+Direct letter of credit (LC) payment
+EGYPTIAN MEDJOOL
+ORIGIN / EGYPT
+DESTINATION / INDIA
+Checked before it ships.
+Independent inspection &amp; lab testing
+on every container.
+Every container
+Independently inspected
+Documents &amp; labels
+Licensed customs broker (CHA)
+Direct LC payment
+You pay the supplier
+Audited suppliers
+Checked at origin
+
+Plan ahead for Ramadan 2027. Booking containers now. Last orders by [[last order date]].
+
+Discuss your arrival date
+
+A SHORTER ROUTE TO A BETTER BUY
+
+Fewer layers.
+More clarity.
+
+Your landed cost should pay for the product and the journey. Every extra trading layer makes that harder to see.
+
+See how we work for buyers
+Buy from the packer
+
+Get an origin-direct quote. Compare cost, insurance and freight (CIF) with the full landed cost before you decide.
+
+Know the lot before it leaves
+
+Independent inspection and lab testing, with a passing certificate required in the LC.
+
+Prepare for the Indian port
+
+A licensed customs broker (CHA) pre-checks documents and labels to reduce rejection risk.
+
+Product photograph · specifications confirmed per lot
+
+OUR FIRST FOCUS
+
+Egyptian
+Medjool dates.
+Available now
+
+For importers, wholesalers, processors and retail packers who want a clear specification and a direct route to origin.
+
+Origin
+Egypt
+Minimum order
+20 MT / container
+Grade &amp; size
+[[grade / size]]
+Packing
+[[packing]]
+Explore Medjool dates
+Get today’s CIF quote
+
+ONE DESK. THE WHOLE PROCESS.
+
+From first enquiry
+to customs clearance.
+
+You contract with the supplier.
+We keep the moving parts together.
+
+01
+Your requirement
+02
+Protection first
+03
+Documents checked
+04
+Direct contract
+05
+Direct LC payment
+06
+Independent checks
+07
+One point of contact
+08
+Disclosed fees
+Walk through the full process
+
+FOR INDIAN BUYERS
+
+Your next container,
+with fewer unknowns.
+Audited origin suppliers and a direct price.
+Every container independently inspected and lab-tested.
+Half our service fee is only due on delivery.
+Source with SJD
+
+FOR ORIGIN SUPPLIERS
+
+A clear route
+into India.
+Indian buyers with GSTIN and IEC checks.
+Letter of credit payment directly to you.
+India’s document and label requirements checked up front.
+Supply to India
+
+GSTIN: Goods and Services Tax Identification Number.
+IEC: Importer Exporter Code.
+
+NO HIDDEN MARGIN
+
+Clear about the goods.
+Clear about our fee.
+
+We’re paid by both sides, and we say so in writing. Each service fee is agreed before the order. There is no markup on the goods.
+
+Understand our role
+BUYER’S SERVICE FEE
+
+½
+At order
+confirmation
+½
+On
+delivery
+
+SUPPLIER’S SERVICE FEE
+
+½
+When the buyer’s
+LC opens
+½
+At
+loading
+
+BEFORE YOU ENQUIRE
+
+Clear answers.
+From the start.
+
+Buying through SJD, explained.
+
+All frequently asked questions
+Who is the importer of record?
+Who receives my payment for the goods?
+What happens if a container fails inspection?
+What do you charge, and when?
+What is the minimum order?
+
+YOUR NEXT CONTAINER STARTS HERE
+
+Tell us your requirement.
+We’ll take it from there.
+
+Product. Grade. Volume. Port. Arrival month.
+
+Request a quote
+Who is the importer of record?You, the buyer. You use your own Importer Exporter Code (IEC) and Food Safety and Standards Authority of India (FSSAI) import licence. The sale contract is directly between you and the origin supplier.
+Who receives my payment for the goods?The supplier, through a letter of credit (LC) issued by your bank. SJD does not receive or hold that money. Our separately agreed service fee is paid to SJD.
+What happens if a container fails inspection?It does not proceed to loading under our agreed process. The supplier must resolve the issue and arrange reinspection. A passing independent inspection certificate must be specified in the LC. Banks examine documents, so the wording and acceptance criteria must be agreed with your bank before the LC opens.
+What do you charge, and when?Both buyer and supplier pay a service fee disclosed in writing before the order. The buyer pays half at order confirmation and half on delivery. The supplier pays half when the buyer’s LC opens and half at loading. There is no markup on the goods.
+What is the minimum order?Egyptian Medjool dates are sourced by one 20 metric tonne (MT) container. Tell us your grade, pack and delivery month so we can check the right lot.</pre><h3>Image alt text</h3><ul><li><code>/images/logo-96.webp</code><br>SJD gold monogram</li><li><code>/images/Medjool_Dates.webp</code><br>Close-up of whole Medjool dates with naturally wrinkled brown skins</li><li><code>/images/Medjool_Dates.webp</code><br>Medjool dates shown close up for the bulk sourcing enquiry</li><li><code>/images/logo-96.webp</code><br>SJD gold monogram</li></ul></details><details><summary>/for-buyers/ — For Indian Food Import Buyers | SJD Tradehouse</summary><p><strong>Meta title (46):</strong> For Indian Food Import Buyers | SJD Tradehouse</p><p><strong>Meta description (134):</strong> Buy Medjool dates in bulk for India. Compare CIF and landed cost with direct supplier contracts, inspection and coordinated clearance.</p><pre>Home
+/
+For buyers
+
+FOR BUYERS
+
+A direct source. A clear import.
+
+Egyptian Medjool dates for Indian importers, wholesalers, processors and retail packers. You make the buying decision. We coordinate the deal.
+
+START WITH THE LANDED COST
+
+Know what your next
+container will cost.
+
+Buying from the packer removes trading layers. We help you compare the quoted cost, insurance and freight (CIF) with duties, taxes, port charges, clearance, inland transport and our separate fee.
+
+Send your current ₹/kg if you want a like-for-like comparison. We do not publish savings figures before completed deliveries support them.
+
+Get a quote for your requirement
+What you get with SJD
+Audited suppliers, with identity and capability checked.
+Independent inspection and lab testing for every container.
+A passing certificate specified in the letter of credit (LC).
+Documents and labels pre-checked by a licensed customs broker (CHA).
+Your goods payment goes directly to the supplier.
+One point of contact from enquiry to clearance.
+Half our service fee payable on delivery.
+
+BEFORE THE FIRST ORDER
+
+You bring the import credentials.
+We coordinate the rest.
+Your IEC
+
+A valid Importer Exporter Code (IEC) in the buyer’s name.
+
+Your food import licence
+
+A valid Food Safety and Standards Authority of India (FSSAI) import licence.
+
+Your issuing bank
+
+A bank that can issue the agreed LC in the supplier’s favour.
+
+Still applying? Tell us in your enquiry. The required licences must be in place before you import.
+
+YOUR ORDER, STEP BY STEP
+
+A process you can follow.
+
+Expected LC-to-delivery timeline:
+[[lead time in weeks]]
+Confirmed for your lot and sailing.
+
+01
+Tell us what you need
+
+Send a request for quotation (RFQ): product, grade, volume, destination port and arrival month.
+
+02
+Agree the service terms
+
+Buyer and supplier each sign our fee and non-circumvention agreement before introductions.
+
+03
+Pre-check compliance
+
+A licensed customs broker (CHA) checks documents and label artwork against Indian requirements before the order.
+
+04
+Contract directly
+
+Buyer and supplier sign the sale contract. The buyer is the importer of record under their own licences.
+
+05
+Open the letter of credit
+
+The buyer opens a letter of credit (LC) in the supplier’s favour. Goods payments never pass through SJD.
+
+06
+Inspect before loading
+
+An independent agency inspects and lab-tests every container. A passing certificate is a required LC document.
+
+07
+Ship and clear
+
+SJD coordinates the supplier, inspector, shipping line and the buyer’s CHA through customs clearance.
+
+08
+Complete the service fees
+
+Both sides pay the agreed service fee in stages. The buyer’s final half is due on delivery; the supplier’s at loading.
+
+We check the supplier, agreed grade and packing, inspection criteria, shipping documents and India label artwork. Pre-checks reduce rejection risk; they do not replace checks by Indian authorities.
+
+NO HIDDEN MARGIN
+
+Clear about the goods.
+Clear about our fee.
+
+We’re paid by both sides, and we say so in writing. Each service fee is agreed before the order. There is no markup on the goods.
+
+Understand our role
+BUYER’S SERVICE FEE
+
+½
+At order
+confirmation
+½
+On
+delivery
+
+SUPPLIER’S SERVICE FEE
+
+½
+When the buyer’s
+LC opens
+½
+At
+loading
+
+BUYING WITH CONFIDENCE
+
+Questions before
+your first order?
+Who is the importer of record?
+Who receives my payment for the goods?
+What happens if a container fails inspection?
+What do you charge, and when?
+What is the minimum order?
+
+YOUR NEXT CONTAINER STARTS HERE
+
+Tell us your requirement.
+We’ll take it from there.
+
+Product. Grade. Volume. Port. Arrival month.
+
+Request a quote
+Who is the importer of record?You, the buyer. You use your own Importer Exporter Code (IEC) and Food Safety and Standards Authority of India (FSSAI) import licence. The sale contract is directly between you and the origin supplier.
+Who receives my payment for the goods?The supplier, through a letter of credit (LC) issued by your bank. SJD does not receive or hold that money. Our separately agreed service fee is paid to SJD.
+What happens if a container fails inspection?It does not proceed to loading under our agreed process. The supplier must resolve the issue and arrange reinspection. A passing independent inspection certificate must be specified in the LC. Banks examine documents, so the wording and acceptance criteria must be agreed with your bank before the LC opens.
+What do you charge, and when?Both buyer and supplier pay a service fee disclosed in writing before the order. The buyer pays half at order confirmation and half on delivery. The supplier pays half when the buyer’s LC opens and half at loading. There is no markup on the goods.
+What is the minimum order?Egyptian Medjool dates are sourced by one 20 metric tonne (MT) container. Tell us your grade, pack and delivery month so we can check the right lot.</pre><h3>Image alt text</h3><ul><li><code>/images/logo-96.webp</code><br>SJD gold monogram</li><li><code>/images/logo-96.webp</code><br>SJD gold monogram</li></ul></details><details><summary>/for-suppliers/ — Supply Food to Indian Buyers | SJD Tradehouse</summary><p><strong>Meta title (45):</strong> Supply Food to Indian Buyers | SJD Tradehouse</p><p><strong>Meta description (131):</strong> Connect with verified Indian buyers. SJD coordinates compliance, independent inspection and LC payment with disclosed service fees.</p><pre>Home
+/
+For suppliers
+
+FOR SUPPLIERS
+
+Your product. A route into India.
+
+For origin packers and exporters ready to work with verified Indian buyers, independent inspection and direct letter of credit (LC) payment.
+
+Become a supplier
+See the process
+Serious Indian enquiries
+
+We check the buyer’s Goods and Services Tax Identification Number (GSTIN) and Importer Exporter Code (IEC) before progressing the deal.
+
+Prepare for India early
+
+Labels, food import requirements and plant quarantine documents are reviewed before the order, reducing avoidable rework and claims.
+
+Direct, documented payment
+
+The buyer’s LC is in your favour. You contract with the buyer and receive their goods payment directly.
+
+SUPPLIER ONBOARDING
+
+A good product needs
+a clear paper trail.
+
+We start with Egyptian Medjool packers. Approval depends on an audit and sample review. Applying does not mean a supplier is approved or an order is confirmed.
+
+Proposed audit criteria: [[confirm the checks listed here]].
+
+Valid export licence and verifiable business identity.
+Relevant food-safety certification [[accepted schemes]].
+Packing-house visit or documented video audit.
+Export references and approved samples.
+Agreed specifications, traceability and packing controls.
+Acceptance of third-party inspection and laboratory testing.
+Acceptance of LC payment and written service terms.
+
+INDIA REQUIREMENTS
+
+Check the details
+before the order.
+
+A licensed customs broker (CHA) reviews the document set and label artwork against Food Safety and Standards Authority of India (FSSAI) and applicable plant quarantine requirements.
+
+At import, food must have at least 60% of its shelf life or three months remaining, whichever is less. The CHA confirms the applicable requirements for the actual consignment.
+
+See the document checklist
+
+YOUR SERVICE FEE
+
+Agreed before
+the introduction.
+
+Both sides pay SJD a disclosed service fee.
+
+Half when the buyer’s LC opens.
+Half at loading.
+
+The written agreement sets the amount, milestones and treatment of a cancelled or failed order.
+
+Apply to supply
+
+BUILD A WORKING RELATIONSHIP
+
+Let’s start with your product.
+
+Share your grades, packing, capacity and export experience.
+
+Become a supplier
+</pre><h3>Image alt text</h3><ul><li><code>/images/logo-96.webp</code><br>SJD gold monogram</li><li><code>/images/logo-96.webp</code><br>SJD gold monogram</li></ul></details><details><summary>/how-it-works/ — How Food Sourcing Works | SJD Tradehouse</summary><p><strong>Meta title (40):</strong> How Food Sourcing Works | SJD Tradehouse</p><p><strong>Meta description (121):</strong> See each step from RFQ to customs clearance, who does what, how inspection fits the LC and when SJD service fees are due.</p><pre>Home
+/
+How it works
+
+HOW IT WORKS
+
+One desk. Every step accounted for.
+
+You buy directly from the supplier. We coordinate the checks, paperwork and people that get your container from origin through Indian customs.
+
+THE EIGHT STEPS
+
+From enquiry to clearance.
+01
+Tell us what you need
+
+Send a request for quotation (RFQ): product, grade, volume, destination port and arrival month.
+
+02
+Agree the service terms
+
+Buyer and supplier each sign our fee and non-circumvention agreement before introductions.
+
+03
+Pre-check compliance
+
+A licensed customs broker (CHA) checks documents and label artwork against Indian requirements before the order.
+
+04
+Contract directly
+
+Buyer and supplier sign the sale contract. The buyer is the importer of record under their own licences.
+
+05
+Open the letter of credit
+
+The buyer opens a letter of credit (LC) in the supplier’s favour. Goods payments never pass through SJD.
+
+06
+Inspect before loading
+
+An independent agency inspects and lab-tests every container. A passing certificate is a required LC document.
+
+07
+Ship and clear
+
+SJD coordinates the supplier, inspector, shipping line and the buyer’s CHA through customs clearance.
+
+08
+Complete the service fees
+
+Both sides pay the agreed service fee in stages. The buyer’s final half is due on delivery; the supplier’s at loading.
+
+ORIGIN TO DESTINATION
+
+One person keeping
+the moving parts together.
+
+Supplier. Inspector. Shipping line. Your customs broker.
+
+Illustrative port photograph. No carrier affiliation implied.
+
+RESPONSIBILITIES, IN WRITING
+
+Who does what.
+Responsibilities for each sourcing transaction
+Party	Responsibility
+Buyer	Confirms specification, signs the sale contract, holds import licences, opens the LC and appoints a CHA.
+Supplier	Supplies and packs the agreed lot, prepares documents and arranges shipment under the sale contract.
+SJD	Sources, coordinates checks and keeps both sides informed from enquiry to clearance.
+Independent inspector	Inspects and lab-tests each container before loading against agreed acceptance criteria.
+Licensed CHA	Pre-checks documents and labels, advises on requirements and handles customs clearance for the buyer.
+Bank	Issues or advises the LC and examines the presented documents against its terms.
+
+QUALITY BEFORE LOADING
+
+Check the container.
+Test the lot.
+
+Every container is independently inspected and lab-tested against the specification agreed by buyer and supplier. For dates, the proposed scope includes:
+
+Size count and grade
+Moisture
+Defects and skin separation
+Infestation and foreign matter
+Pesticide residues against applicable Food Safety and Standards Authority of India (FSSAI) limits
+Microbiology
+
+[[Confirm sampling plan, methods, limits and acceptance criteria with the inspection agency]]. The selected agency is [[confirmed independent agency]].
+
+THE DOCUMENT SET
+
+A checklist before
+a commitment.
+
+The licensed customs broker (CHA) checks applicability and the bank checks the proposed letter of credit (LC) document conditions.
+
+Commercial invoice
+Packing list
+Bill of lading
+Certificate of origin
+Phytosanitary certificate
+Fumigation certificate [[if required]]
+Health certificate [[if required]]
+Independent inspection and lab report
+Insurance document for the agreed CIF shipment [[confirm LC requirements]]
+
+Label artwork must meet Food Safety and Standards Authority of India (FSSAI) requirements. The CHA confirms current rules and any shipment-specific documents before the order.
+
+FOLLOW THE MONEY
+
+Direct payment.
+Separate service fees.
+Buyer &amp; buyer’s bank
+Opens the letter of credit
+LC payment for the goods
+Origin supplier
+Presents the required documents
+Buyer
+Separate, agreed service fee
+SJD
+Separate, agreed service fee
+Supplier
+
+SJD coordinates the deal. Goods payments go directly to the supplier, never through SJD.
+
+Make the inspection condition explicit.
+
+The LC must require a passing independent inspection certificate tied to the agreed specification and lot. A failed lot cannot provide that certificate under the agreed process. Banks examine documents, not the goods themselves. Any discrepancy or proposed waiver must be considered with the buyer’s bank.
+
+NO HIDDEN MARGIN
+
+Clear about the goods.
+Clear about our fee.
+
+We’re paid by both sides, and we say so in writing. Each service fee is agreed before the order. There is no markup on the goods.
+
+Understand our role
+BUYER’S SERVICE FEE
+
+½
+At order
+confirmation
+½
+On
+delivery
+
+SUPPLIER’S SERVICE FEE
+
+½
+When the buyer’s
+LC opens
+½
+At
+loading
+
+YOUR NEXT CONTAINER STARTS HERE
+
+Tell us your requirement.
+We’ll take it from there.
+
+Product. Grade. Volume. Port. Arrival month.
+
+Request a quote
+</pre><h3>Image alt text</h3><ul><li><code>/images/logo-96.webp</code><br>SJD gold monogram</li><li><code>/images/Shipping.webp</code><br>A dockside crane lifting a shipping container onto a cargo vessel</li><li><code>/images/logo-96.webp</code><br>SJD gold monogram</li></ul></details><details><summary>/products/ — Bulk Medjool Dates from Egypt | SJD Tradehouse</summary><p><strong>Meta title (46):</strong> Bulk Medjool Dates from Egypt | SJD Tradehouse</p><p><strong>Meta description (119):</strong> Explore Egyptian Medjool dates for Indian B2B buyers, by the 20 MT container. Ask about grade, packing and a CIF quote.</p><pre>Home
+/
+Products
+
+PRODUCTS
+
+Start with the right product.
+
+Egyptian Medjool is our first focus, by the 20 metric tonne (MT) container. Other requirements are assessed individually, with supplier auditing before a deal progresses.
+
+All
+Available now
+On request
+Category
+All categories
+Dates
+Available now
+Egyptian Medjool dates
+Origin
+Egypt
+Grade / size
+[[grade / size]]
+Pack
+[[packing]]
+Minimum order
+20 MT container
+Request a quote
+View specifications
+On request
+Tell us what
+you need.
+
+Have another food sourcing requirement? Share the product, specification and volume. Availability depends on finding and auditing a suitable supplier.
+
+Send your requirement
+
+Named audited supplier list: [[confirm approved Egyptian Medjool supplier list]]. No other category is presented as available.
+
+YOUR NEXT CONTAINER STARTS HERE
+
+Tell us your requirement.
+We’ll take it from there.
+
+Product. Grade. Volume. Port. Arrival month.
+
+Request a quote
+</pre><h3>Image alt text</h3><ul><li><code>/images/logo-96.webp</code><br>SJD gold monogram</li><li><code>/images/Medjool_Dates.webp</code><br>Whole Medjool dates with rich brown skins</li><li><code>/images/logo-96.webp</code><br>SJD gold monogram</li></ul></details><details><summary>/products/egyptian-medjool-dates/ — Egyptian Medjool Dates for India | SJD Tradehouse</summary><p><strong>Meta title (49):</strong> Egyptian Medjool Dates for India | SJD Tradehouse</p><p><strong>Meta description (140):</strong> Source Egyptian Medjool dates by the 20 MT container. View specifications, inspection requirements and documents. Request today’s CIF quote.</p><pre>Home
+/
+Products
+/
+Egyptian Medjool
+Product photograph · final grade confirmed per lot
+
+EGYPT / DATES
+
+Available now
+Egyptian
+Medjool dates.
+
+Origin-direct sourcing for Indian bulk buyers. A defined lot, an agreed specification and independent checks before loading.
+
+20 MT
+Metric tonnes
+One full container
+
+Cost, insurance and freight (CIF) to [[Nhava Sheva / Mundra]]. Payment by letter of credit (LC), directly to the supplier.
+
+Get today’s CIF quote
+
+AGREE THE DETAIL
+
+The specification
+comes first.
+
+Each order is agreed against a written specification. These details are confirmed with the audited supplier before you place the order.
+
+For dates wholesale buyers in Mumbai and Vashi, we can help compare the CIF offer with the full landed cost in ₹/kg. Your quote confirms the destination and charges.
+
+Egyptian Medjool product specification
+Variety	Medjool dates
+Country of origin	Egypt
+Origin region	[[origin region]]
+Grade	[[grade]]
+Size	[[g/fruit or count/kg]]
+Moisture	[[moisture specification]]
+Packing	[[carton weight and inner pack]]
+Shelf life	[[shelf life]]
+Storage	[[storage conditions]]
+Harvest window	[[harvest window; confirm Sep–Nov]]
+Minimum order	One 20 metric tonne (MT) container
+Incoterm	Cost, insurance and freight (CIF) [[Nhava Sheva / Mundra]]
+Payment	Letter of credit (LC); [[confirm LC at sight]]
+Lead time	[[lead time from LC opening]]
+
+INSPECTION &amp; LAB TESTING
+
+Every container.
+Before loading.
+Size count and grade
+Moisture
+Defects and skin separation
+Infestation and foreign matter
+Pesticide residues against applicable Food Safety and Standards Authority of India (FSSAI) limits
+Microbiology
+
+[[Confirm sampling plan, test methods and acceptance limits with inspection agency]]. A passing inspection certificate must be included in the LC document conditions.
+
+DOCUMENTS
+
+Prepared for
+the Indian port.
+Commercial invoice
+Packing list
+Bill of lading
+Certificate of origin
+Phytosanitary certificate
+Fumigation certificate [[if required]]
+Health certificate [[if required]]
+Independent inspection and lab report
+Insurance document for the agreed CIF shipment [[confirm LC requirements]]
+India compliance, checked up front.
+
+A licensed customs broker (CHA) reviews the full document set and label artwork before the order. Labels must meet Food Safety and Standards Authority of India (FSSAI) requirements. At import, at least 60% of shelf life or three months must remain, whichever is less.
+
+Pre-checks reduce rejection risk. Clearance remains subject to the relevant authorities. Read the FSSAI food imports manual.
+
+YOUR LOT. YOUR QUOTE.
+
+Get today’s CIF quote.
+
+Tell us the grade, volume and arrival month. The product is already selected.
+
+RFQ means request for quotation. MT means metric tonnes.
+
+1
+Your requirement
+2
+Your business
+3
+Review &amp; send
+Your requirement
+
+Fields are required unless marked optional.
+
+Product
+Select an option
+Egyptian Medjool dates
+Other food requirement
+Grade / size
+
+For example, your required count per kg.
+
+Quantity (MT)
+
+Metric tonnes. Medjool minimum: 20 MT.
+
+Order frequency
+Select an option
+One-off
+Monthly
+Destination port
+
+For example, Nhava Sheva or Mundra.
+
+Target arrival month
+Packing preference
+Help coordinating clearance?
+Select an option
+Yes
+No
+Current price paid (₹/kg) (optional)
+
+Optional — helps us show your saving.
+
+Leave this field empty
+Continue
+
+Your details are used for this enquiry. No newsletter signup.
+</pre><h3>Image alt text</h3><ul><li><code>/images/logo-96.webp</code><br>SJD gold monogram</li><li><code>/images/Medjool_Dates.webp</code><br>Close-up of whole Medjool dates showing their wrinkled skins</li><li><code>/images/logo-96.webp</code><br>SJD gold monogram</li></ul></details><details><summary>/about/ — About Our Rohtak Sourcing Desk | SJD Tradehouse</summary><p><strong>Meta title (47):</strong> About Our Rohtak Sourcing Desk | SJD Tradehouse</p><p><strong>Meta description (121):</strong> SJD Tradehouse is a sourcing and procurement desk in Rohtak, connecting Indian food buyers with audited origin suppliers.</p><pre>Home
+/
+About
+
+ABOUT
+
+Good sourcing starts with clarity.
+
+SJD TRADEHOUSE is a sourcing and procurement desk in Rohtak, Haryana. We connect Indian food buyers with audited origin suppliers and coordinate each deal from enquiry to customs clearance.
+
+WHY SJD EXISTS
+
+Make origin buying
+easier to understand.
+
+Layers of trading, unclear specifications and late document checks make it hard to compare an import with a local purchase.
+
+SJD brings the supplier, buyer, independent inspector and licensed customs broker (CHA) into one coordinated process. The buyer owns the import decision and contracts directly with the supplier.
+
+We start with Egyptian Medjool dates. We grow only as suitable suppliers and repeatable checks are in place.
+
+Understand our role
+[[Founder photo]]
+[[Founder name]]
+
+FOUNDER · SJD TRADEHOUSE
+
+[[Founder biography and preferred presentation]]
+
+COMPANY FACTS
+
+A desk you can
+put a name to.
+
+Based in Rohtak, Haryana, India.
+
+[[Full Rohtak correspondence address]]
+
+SJD Tradehouse company details
+Legal name	[[legal entity name]]
+Established	[[founding date]]
+Corporate Identity Number (CIN)	[[CIN, if applicable]]
+Importer Exporter Code (IEC)	[[SJD IEC, if held]]
+Goods and Services Tax Identification Number (GSTIN)	[[GSTIN]]
+Udyam	[[Udyam registration, if held]]
+Food Safety and Standards Authority of India (FSSAI)	[[SJD FSSAI licence, if held]]
+Other credentials	[[certificates held, issuer and number; or none]]
+
+CIN: Corporate Identity Number. IEC: Importer Exporter Code. GSTIN: Goods and Services Tax Identification Number. FSSAI: Food Safety and Standards Authority of India. Buyer import licences remain the buyer’s responsibility.
+
+Quality first.
+
+Agree the specification. Inspect and test the lot. Resolve a failed check before loading.
+
+Real counterparties.
+
+Audited suppliers and checked buyer credentials. No invented leads or unsupported endorsements.
+
+Disclosed fees.
+
+Both sides know what SJD earns and when. Service terms are agreed before introductions.
+
+YOUR NEXT CONTAINER STARTS HERE
+
+Tell us your requirement.
+We’ll take it from there.
+
+Product. Grade. Volume. Port. Arrival month.
+
+Request a quote
+</pre><h3>Image alt text</h3><ul><li><code>/images/logo-96.webp</code><br>SJD gold monogram</li><li><code>/images/logo-96.webp</code><br>SJD gold monogram</li></ul></details><details><summary>/rfq/ — Request a Bulk Dates Quote | SJD Tradehouse</summary><p><strong>Meta title (43):</strong> Request a Bulk Dates Quote | SJD Tradehouse</p><p><strong>Meta description (124):</strong> Send your product, grade, volume, destination port and arrival month. Request a CIF quote and help coordinating your import.</p><pre>Home
+/
+Request a quote
+
+REQUEST A QUOTE
+
+Let’s price your next container.
+
+Send a request for quotation (RFQ). Start with the product and destination; we’ll follow up with the details needed for a cost, insurance and freight (CIF) offer.
+
+BEFORE YOU START
+
+A few details.
+A useful quote.
+Product, grade and packing.
+Quantity in metric tonnes (MT).
+Destination port and target arrival month.
+Your company and import-licence status.
+You remain the importer.
+
+You need your own Importer Exporter Code (IEC), Food Safety and Standards Authority of India (FSSAI) import licence and a bank that issues letters of credit (LC).
+
+CIF means cost, insurance and freight to the named port. Landed cost also includes applicable duties, taxes and local charges.
+
+Reply within [[reply time in working days]].
+
+Prefer WhatsApp? Talk to us
+1
+Your requirement
+2
+Your business
+3
+Review &amp; send
+Your requirement
+
+Fields are required unless marked optional.
+
+Product
+Select an option
+Egyptian Medjool dates
+Other food requirement
+Grade / size
+
+For example, your required count per kg.
+
+Quantity (MT)
+
+Metric tonnes. Medjool minimum: 20 MT.
+
+Order frequency
+Select an option
+One-off
+Monthly
+Destination port
+
+For example, Nhava Sheva or Mundra.
+
+Target arrival month
+Packing preference
+Help coordinating clearance?
+Select an option
+Yes
+No
+Current price paid (₹/kg) (optional)
+
+Optional — helps us show your saving.
+
+Leave this field empty
+Continue
+
+Your details are used for this enquiry. No newsletter signup.
+</pre><h3>Image alt text</h3><ul><li><code>/images/logo-96.webp</code><br>SJD gold monogram</li><li><code>/images/logo-96.webp</code><br>SJD gold monogram</li></ul></details><details><summary>/suppliers/apply/ — Become an Origin Supplier | SJD Tradehouse</summary><p><strong>Meta title (42):</strong> Become an Origin Supplier | SJD Tradehouse</p><p><strong>Meta description (139):</strong> Apply to supply Indian food buyers. Share your products, export experience, certifications and acceptance of LC and independent inspection.</p><pre>Home
+/
+Become a supplier
+
+BECOME A SUPPLIER
+
+Introduce your business.
+
+Tell us what you pack, where you export and how you work. We’ll review the fit before discussing an audit or buyer introduction.
+
+WHAT TO EXPECT
+
+A considered
+introduction.
+An initial review of your business and products.
+A documented supplier audit and sample review.
+Written service terms before buyer introductions.
+Independent pre-shipment inspection and lab testing.
+Direct letter of credit (LC) payment by the buyer.
+
+Both sides pay a disclosed service fee. Applying does not create a sales or service contract.
+
+Reply within [[reply time in working days]].
+
+1
+Your business
+2
+Products &amp; exports
+3
+Review &amp; send
+Your business
+
+Fields are required unless marked optional.
+
+Company
+Country
+Website (optional)
+
+Use https://; leave blank if you do not have one.
+
+Contact name
+Contact email
+Phone / WhatsApp
+Packing-house address
+Leave this field empty
+Continue
+
+Your details are used for this enquiry. No newsletter signup.
+</pre><h3>Image alt text</h3><ul><li><code>/images/logo-96.webp</code><br>SJD gold monogram</li><li><code>/images/logo-96.webp</code><br>SJD gold monogram</li></ul></details><details><summary>/contact/ — Contact the Rohtak Trade Desk | SJD Tradehouse</summary><p><strong>Meta title (46):</strong> Contact the Rohtak Trade Desk | SJD Tradehouse</p><p><strong>Meta description (104):</strong> Contact SJD Tradehouse in Rohtak, Haryana for food sourcing, supplier enquiries and import coordination.</p><pre>Home
+/
+Contact
+
+CONTACT
+
+Talk to the sourcing desk.
+
+For a quote, a supplier introduction or a practical question about how the process works.
+
+Email
+contact@sjdtradehouse.com
+India contact
++91 99960 64220
+
+[[Confirm India desk phone label]]
+
+WhatsApp contact
++971 58 592 7251
+
+[[Confirm WhatsApp contact role and location]]
+
+Rohtak, Haryana, India
+
+[[Full Rohtak address]]
+Hours: [[working hours and time zone]]
+
+View Rohtak on the map
+
+City location only. Exact address awaits confirmation.
+
+Send a message.
+
+Looking for a price? Use the quote form to send the specification.
+
+Your message
+
+Fields are required unless marked optional.
+
+Your name
+Company (optional)
+Email
+Phone / WhatsApp (optional)
+Enquiry topic
+Select an option
+General enquiry
+Future importer-of-record service
+Future product category
+Privacy request
+Your message
+Leave this field empty
+I agree to SJD processing my information to respond to this enquiry, as described in the Privacy policy.
+Online submission is awaiting activation.
+
+You can prepare your details here. To send them now, email contact@sjdtradehouse.com or contact us on WhatsApp.
+
+Send message
+
+Your details are used for this enquiry. No newsletter signup.
+
+OUR BASE
+
+Rohtak.
+Connected to origin.
+
+Our sourcing desk is based in Haryana, India. Contact numbers do not indicate additional offices.
+</pre><h3>Image alt text</h3><ul><li><code>/images/logo-96.webp</code><br>SJD gold monogram</li><li><code>/images/logo-96.webp</code><br>SJD gold monogram</li></ul></details><details><summary>/faq/ — Dates Import &amp; Sourcing FAQ | SJD Tradehouse</summary><p><strong>Meta title (44):</strong> Dates Import &amp; Sourcing FAQ | SJD Tradehouse</p><p><strong>Meta description (125):</strong> Answers about the importer of record, LC payment, inspection, service fees, minimum orders, ports and clearance coordination.</p><pre>Home
+/
+FAQ
+
+FAQ
+
+The details, made clear.
+
+What to know before you source through SJD.
+
+Who is the importer of record?
+Who receives my payment for the goods?
+What happens if a container fails inspection?
+What do you charge, and when?
+What is the minimum order?
+How are suppliers audited?
+How long does delivery take?
+Which Indian ports do you serve?
+Do you handle customs clearance?
+Can SJD import on my behalf?
+Interested in a future service?
+
+Importer-of-record support and new categories are planned, not available today. Register interest and tell us what you would need.
+
+Register interest
+
+YOUR NEXT CONTAINER STARTS HERE
+
+Tell us your requirement.
+We’ll take it from there.
+
+Product. Grade. Volume. Port. Arrival month.
+
+Request a quote
+Who is the importer of record?You, the buyer. You use your own Importer Exporter Code (IEC) and Food Safety and Standards Authority of India (FSSAI) import licence. The sale contract is directly between you and the origin supplier.
+Who receives my payment for the goods?The supplier, through a letter of credit (LC) issued by your bank. SJD does not receive or hold that money. Our separately agreed service fee is paid to SJD.
+What happens if a container fails inspection?It does not proceed to loading under our agreed process. The supplier must resolve the issue and arrange reinspection. A passing independent inspection certificate must be specified in the LC. Banks examine documents, so the wording and acceptance criteria must be agreed with your bank before the LC opens.
+What do you charge, and when?Both buyer and supplier pay a service fee disclosed in writing before the order. The buyer pays half at order confirmation and half on delivery. The supplier pays half when the buyer’s LC opens and half at loading. There is no markup on the goods.
+What is the minimum order?Egyptian Medjool dates are sourced by one 20 metric tonne (MT) container. Tell us your grade, pack and delivery month so we can check the right lot.
+How are suppliers audited?We review supplier identity, export capability, food-safety documentation, packing-house conditions, references and samples. The final documented criteria are [[confirmed supplier audit criteria]]. Supplier identities are shared after the service agreements are signed.
+How long does delivery take?The expected period from LC opening to delivery is [[lead time in weeks]]. Your quote will confirm the lot, inspection schedule, sailing and destination before you commit.
+Which Indian ports do you serve?The first product is quoted CIF [[Nhava Sheva / Mundra — confirm port]]. CIF means cost, insurance and freight to the named port. Ask us about your required destination; availability is confirmed in the quote.
+Do you handle customs clearance?SJD coordinates with your licensed customs broker (CHA). The CHA handles filings and clearance; you remain the importer. Documents and labels are pre-checked to reduce rejection risk, while authorities retain their inspection and clearance powers.
+Can SJD import on my behalf?An importer-of-record service is planned, but is not available today. You can register interest through our contact form. An enquiry is not a booking or confirmation of that future service.</pre><h3>Image alt text</h3><ul><li><code>/images/logo-96.webp</code><br>SJD gold monogram</li><li><code>/images/logo-96.webp</code><br>SJD gold monogram</li></ul></details><details><summary>/privacy/ — Privacy Policy | SJD Tradehouse</summary><p><strong>Meta title (31):</strong> Privacy Policy | SJD Tradehouse</p><p><strong>Meta description (125):</strong> How SJD handles enquiry data, who receives it, how to withdraw consent and how to contact us about your personal information.</p><pre>Home
+/
+Privacy
+
+PRIVACY
+
+Your information, handled with care.
+
+Effective date: [[policy effective date]] · Entity: [[legal entity name]]
+
+This notice explains how SJD TRADEHOUSE handles personal data supplied through this website, including quotation requests, supplier applications and general enquiries. Contact: contact@sjdtradehouse.com. Data fiduciary and grievance contact: [[legal entity and grievance contact details]].
+
+What we collect and why
+
+We collect the contact and business details you enter, including name, company, email, phone, city, business identifiers, product requirements and information about your export business. We use these details to respond, check the fit for a transaction, coordinate requested sourcing services and keep a record of the enquiry.
+
+Our spam protection provider processes technical information to check whether a submission is automated. Do not send identity documents, bank credentials or other sensitive material through the enquiry forms.
+
+Your consent
+
+Submitting a form requires your consent to process its information for the stated enquiry. It does not sign you up for a newsletter. You can withdraw consent by contacting us; this may limit our ability to respond or continue the requested service. Withdrawal does not affect prior lawful processing or required record retention.
+
+Who receives information
+
+Authorised SJD personnel and service providers for hosting, secure storage, spam protection and transactional email may process enquiry data. Our operational providers are [[confirm hosting, Supabase region, email and spam protection providers]].
+
+Relevant information may be shared with the buyer or supplier, inspection agency, shipping line, bank or customs broker when needed for a transaction you request, following agreed service terms. Supplier and buyer introductions take place after the service agreements. We do not sell enquiry data.
+
+Retention and security
+
+Enquiry data is retained for [[retention period and deletion procedure]], subject to legal record-keeping requirements. Access is restricted to authorised personnel and necessary service providers. Cross-border processing locations and safeguards: [[confirm provider regions and transfer arrangements]].
+
+Your choices and requests
+
+Contact us to request information about processing, correction or deletion of your data, withdraw consent or raise a grievance. Rights under India’s Digital Personal Data Protection Act, 2023 apply as the relevant provisions commence. We also accept these requests as part of our operating policy. Verification may be needed before we act.
+
+Grievance response period: [[grievance response period]]. Nomination and escalation process, including the applicable Data Protection Board route: [[confirm process]].
+
+Cookies, analytics and third-party services
+
+Forms use session storage for the submission reference, without storing the form’s contact details there. If configured, Plausible records aggregate page and conversion events without sending form contents or contact information. The site does not run advertising trackers.
+
+Cloudflare Turnstile is used for spam checks when configured. The Contact page can load an embedded Google map. WhatsApp and external map links open third-party services with their own privacy terms.
+
+Business users and updates
+
+This site is intended for adult business users. Please contact us if personal data has been supplied by a child. We may update this notice and will show the effective date above.
+
+Policy completion required: [[confirm final privacy operations and legal review]]. The Act and Rules have staged commencement; this notice does not claim that all provisions are already in force. Official DPDP Rules and commencement information.
+</pre><h3>Image alt text</h3><ul><li><code>/images/logo-96.webp</code><br>SJD gold monogram</li><li><code>/images/logo-96.webp</code><br>SJD gold monogram</li></ul></details><details><summary>/terms/ — Terms of Use | SJD Tradehouse</summary><p><strong>Meta title (29):</strong> Terms of Use | SJD Tradehouse</p><p><strong>Meta description (128):</strong> Terms for using the SJD Tradehouse website, requesting indicative quotes and understanding separate service and sale agreements.</p><pre>Home
+/
+Terms
+
+TERMS
+
+Terms of using this website.
+
+Effective date: [[policy effective date]] · Entity: [[legal entity name]]
+
+Who operates this site
+
+This website is operated by SJD TRADEHOUSE, [[legal entity name]], at [[full registered address]]. Contact contact@sjdtradehouse.com about these terms.
+
+Information and enquiries
+
+Website content describes our sourcing process. Product availability, specifications, shipping schedules and costs must be confirmed in a written quote. A form submission is an enquiry, not an order, reservation or accepted contract.
+
+Separate agreements
+
+SJD’s service agreements govern its sourcing and coordination work. The buyer and supplier sign their own sale contract. The buyer is the importer of record; payment for goods is made directly to the supplier through the agreed banking arrangement. See Our role.
+
+Quotes and fees
+
+Quote validity, currency, Incoterm, charges and payment terms are specified in writing. Both sides pay disclosed SJD service fees agreed before the order. No price or savings figure on this website is a binding offer.
+
+Using the website
+
+Submit accurate business information and only material you are authorised to share. Do not misuse the forms, interfere with site security or attempt to access another person’s enquiry data.
+
+Content and external services
+
+Site text and branding may not be reused in a way that misrepresents SJD or suggests an endorsement. External sites, maps and messaging tools have their own terms. Their availability is outside SJD’s control.
+
+Limitations and disputes
+
+Inspection and document pre-checks do not replace official clearance decisions. The signed agreements set the parties’ commercial duties, liability, cancellation rights and dispute procedure. Nothing here excludes rights that cannot lawfully be excluded.
+
+Governing law and jurisdiction: [[confirm governing law and jurisdiction]].
+
+Changes
+
+We may update these website terms. Changes do not rewrite an existing signed service or sale agreement.
+
+[[Complete legal entity, address, effective date, jurisdiction and legal review before launch]].
+</pre><h3>Image alt text</h3><ul><li><code>/images/logo-96.webp</code><br>SJD gold monogram</li><li><code>/images/logo-96.webp</code><br>SJD gold monogram</li></ul></details><details><summary>/our-role/ — Our Role &amp; Disclosed Fees | SJD Tradehouse</summary><p><strong>Meta title (42):</strong> Our Role &amp; Disclosed Fees | SJD Tradehouse</p><p><strong>Meta description (140):</strong> SJD acts as a sourcing agent and facilitator. Buyers contract with and pay suppliers directly. Both sides agree our service fees in writing.</p><pre>Home
+/
+Our role
+
+OUR ROLE
+
+Your sourcing desk. Your direct deal.
+
+SJD acts as a sourcing agent and facilitator. We bring the process together; the buyer and supplier remain the parties to the sale.
+
+What we coordinate
+
+Supplier sourcing and auditing, buyer credential checks, commercial introductions, document and label pre-checks, independent inspection, shipment updates and coordination with the buyer’s licensed customs broker (CHA).
+
+How the sale works
+
+The sale contract is signed directly between buyer and supplier. The buyer is the importer of record and holds the required Importer Exporter Code (IEC) and Food Safety and Standards Authority of India (FSSAI) import licence.
+
+SJD never takes title to the goods, and never handles the buyer’s payment for them. The buyer pays the supplier through a letter of credit (LC).
+
+Buyer &amp; buyer’s bank
+Opens the letter of credit
+LC payment for the goods
+Origin supplier
+Presents the required documents
+Buyer
+Separate, agreed service fee
+SJD
+Separate, agreed service fee
+Supplier
+
+SJD coordinates the deal. Goods payments go directly to the supplier, never through SJD.
+
+How responsibility is agreed
+
+The sale contract sets the product specification, Incoterm, delivery terms and claims procedure. The LC sets the documentary conditions for payment. Independent inspectors, customs brokers, shipping lines and banks carry out their respective roles.
+
+Our coordination and pre-checks reduce practical risks. They do not remove the buyer’s import obligations or replace regulatory decisions.
+
+Service agreements
+
+Buyer and supplier each sign a service agreement covering fees and non-circumvention before they are introduced. Each side’s fee, milestones, cancellation terms and dispute terms are agreed in writing.
+
+Importer-of-record support is a future service and is not available today. Register interest.
+
+NO HIDDEN MARGIN
+
+Clear about the goods.
+Clear about our fee.
+
+We’re paid by both sides, and we say so in writing. Each service fee is agreed before the order. There is no markup on the goods.
+
+Understand our role
+BUYER’S SERVICE FEE
+
+½
+At order
+confirmation
+½
+On
+delivery
+
+SUPPLIER’S SERVICE FEE
+
+½
+When the buyer’s
+LC opens
+½
+At
+loading
+
+YOUR NEXT CONTAINER STARTS HERE
+
+Tell us your requirement.
+We’ll take it from there.
+
+Product. Grade. Volume. Port. Arrival month.
+
+Request a quote
+</pre><h3>Image alt text</h3><ul><li><code>/images/logo-96.webp</code><br>SJD gold monogram</li><li><code>/images/logo-96.webp</code><br>SJD gold monogram</li></ul></details><details><summary>/thank-you/ — Enquiry Status | SJD Tradehouse</summary><p><strong>Meta title (31):</strong> Enquiry Status | SJD Tradehouse</p><p><strong>Meta description (62):</strong> View the status and reference for your SJD Tradehouse enquiry.</p><pre>Home
+/
+Enquiry status
+
+ENQUIRY STATUS
+
+Find your enquiry reference.
+
+A successful submission shows its reference here. You can also find it in your confirmation email.
+
+No completed submission is stored in this browser session.
+
+Explore products
+Contact the desk
+</pre><h3>Image alt text</h3><ul><li><code>/images/logo-96.webp</code><br>SJD gold monogram</li><li><code>/images/logo-96.webp</code><br>SJD gold monogram</li></ul></details><details><summary>/404/ — Page Not Found | SJD Tradehouse</summary><p><strong>Meta title (31):</strong> Page Not Found | SJD Tradehouse</p><p><strong>Meta description (79):</strong> Find the SJD Tradehouse product, sourcing information or enquiry page you need.</p><pre>Home
+/
+Page not found
+
+PAGE NOT FOUND
+
+Let’s get you to the right place.
+
+This page is no longer available.
+
+Explore products
+Request a quote
+</pre><h3>Image alt text</h3><ul><li><code>/images/logo-96.webp</code><br>SJD gold monogram</li><li><code>/images/logo-96.webp</code><br>SJD gold monogram</li></ul></details><details><summary>All form fields, including later steps</summary><p><strong>RFQ:</strong> name, company, city, phone/WhatsApp, email, GSTIN, IEC status, FSSAI import-licence status, product, grade/size, quantity in MT, frequency, destination port, arrival month, packing, clearance help, optional current ₹/kg, notes, consent and spam check.</p><p><strong>Supplier:</strong> company, country, optional website, contact name/email/phone, products and grades, annual export volume, export markets, India experience, certifications, packing-house address, acceptance of LC and independent inspection, sample availability, notes, consent and spam check.</p><p><strong>Contact:</strong> name, optional company and phone, email, enquiry topic, message, consent and spam check.</p><p><strong>Submission success:</strong> “Your enquiry is with the desk.” The reference comes from the server. Email acceptance and pending confirmation are distinguished. An unconfigured form states that nothing has been sent.</p></details></section>
+<section id="qa"><h2>QA and evidence.</h2><div class="checks"><article class="check"><h3>Links and redirects</h3><p>14 internal destinations tested. 0 broken links. 7 local redirect checks.</p><p class="pending">Production 301s require host activation.</p></article><article class="check"><h3>Responsive layouts</h3><p>48 page/viewport checks across 360, 768 and 1280 px.</p><p>Horizontal overflow failures: 0. JavaScript errors: 0.</p></article><article class="check"><h3>Accessibility and contrast</h3><p>Automated axe WCAG A/AA checks at 360 and 1280 px. Violations: 0. Keyboard menu dismissal, form errors and FAQ controls tested.</p><p class="small">Automated checks do not replace a full assistive-technology audit.</p></article><article class="check"><h3>Forms and delivery</h3><p>Three UI tests and eleven backend/database tests pass. End-to-end local form flows: 3. Desk and autoresponder references match in the test inbox.</p><p class="pending">No live provider or real inbox test completed. Credentials are absent.</p></article></div><h3>Mobile Lighthouse</h3><p class="small">Local production build; simulated mobile throttling at 360 px. External map and challenge requests blocked in the lab. Analytics and live form services were not configured. These are local results, not production scores.</p><div class="table-wrap"><table><thead><tr><th>Page</th><th>Performance</th><th>Accessibility</th><th>SEO</th></tr></thead><tbody><tr><td>/</td><td>100</td><td>100</td><td>100</td></tr><tr><td>/for-buyers/</td><td>100</td><td>100</td><td>100</td></tr><tr><td>/for-suppliers/</td><td>93</td><td>100</td><td>100</td></tr><tr><td>/how-it-works/</td><td>100</td><td>100</td><td>100</td></tr><tr><td>/products/</td><td>94</td><td>100</td><td>100</td></tr><tr><td>/products/egyptian-medjool-dates/</td><td>91</td><td>100</td><td>100</td></tr><tr><td>/about/</td><td>100</td><td>100</td><td>100</td></tr><tr><td>/rfq/</td><td>100</td><td>100</td><td>100</td></tr><tr><td>/suppliers/apply/</td><td>100</td><td>100</td><td>100</td></tr><tr><td>/contact/</td><td>99</td><td>100</td><td>100</td></tr><tr><td>/faq/</td><td>94</td><td>100</td><td>100</td></tr><tr><td>/privacy/</td><td>100</td><td>100</td><td>100</td></tr><tr><td>/terms/</td><td>100</td><td>100</td><td>100</td></tr><tr><td>/our-role/</td><td>100</td><td>100</td><td>100</td></tr></tbody></table></div><h3>Visual evidence</h3><ul class="links"><li>home: <a href="../.qa/redesign/home-360.png">360 px screenshot</a> · <a href="../.qa/redesign/home-768.png">768 px screenshot</a> · <a href="../.qa/redesign/home-1280.png">1280 px screenshot</a></li><li>for-buyers: <a href="../.qa/redesign/for-buyers-360.png">360 px screenshot</a> · <a href="../.qa/redesign/for-buyers-768.png">768 px screenshot</a> · <a href="../.qa/redesign/for-buyers-1280.png">1280 px screenshot</a></li><li>egyptian-medjool-dates: <a href="../.qa/redesign/egyptian-medjool-dates-360.png">360 px screenshot</a> · <a href="../.qa/redesign/egyptian-medjool-dates-768.png">768 px screenshot</a> · <a href="../.qa/redesign/egyptian-medjool-dates-1280.png">1280 px screenshot</a></li><li>rfq: <a href="../.qa/redesign/rfq-360.png">360 px screenshot</a> · <a href="../.qa/redesign/rfq-768.png">768 px screenshot</a> · <a href="../.qa/redesign/rfq-1280.png">1280 px screenshot</a></li></ul><p><a href="../.qa/redesign/qa.json">Full layout/link/accessibility results</a> · <a href="../.qa/redesign/form-integration.json">Local form-flow results</a> · <a href="../.qa/redesign/lighthouse-summary.json">Lighthouse results</a></p><h3>Codebase cleanup</h3><p>Old brochure claims, product lists, inactive subscription UI and obsolete enquiry components are removed. The retired guide URL remains only in necessary redirect mappings. Dependency and generated-cache text is excluded from business-copy scanning. The production dependency audit reports zero known vulnerabilities; development tooling retains audit findings that require a separate major-version migration.</p></section>
+<section><h2>Sources and implementation references.</h2><ul class="links"><li><a href="https://www.fssai.gov.in/upload/uploadfiles/files/Food%20Imports%20Manual.pdf">FSSAI Food Imports Manual</a> — import checks and remaining shelf life.</li><li><a href="https://library.iccwbo.org/content/tfb/RULES/tfb-ucp600-rules.htm?AGENT=ICC_HQ">ICC UCP 600</a> — documentary payment and inspection-certificate wording.</li><li><a href="https://www.meity.gov.in/static/uploads/2025/11/c56ceae6c383460ca69577428d36828b.pdf">MeitY commencement notification</a> — staged DPDP Act provisions; core processing obligations commence 18 months after the November 2025 notification.</li><li><a href="https://developers.cloudflare.com/turnstile/get-started/server-side-validation/">Cloudflare Turnstile server validation</a> — secret validation, hostname/action checks and expired tokens.</li><li><a href="https://resend.com/docs/dashboard/emails/idempotency-keys">Resend idempotency</a> — repeat-safe provider requests and the 24-hour window.</li><li><a href="https://supabase.com/docs/guides/functions/secrets">Supabase server secrets</a> — keep privileged keys out of the browser.</li><li><a href="https://plausible.io/docs/custom-event-goals">Plausible custom events</a> — named quote, supplier, WhatsApp and phone events.</li></ul></section>
+<section id="placeholders"><h2>Every remaining placeholder, by page.</h2><p>Confirmed: the primary and enquiry-recipient email is <strong>contact@sjdtradehouse.com</strong>. No placeholder was replaced with an invented company fact.</p><details open><summary>/</summary><ul class="placeholder-list"><li>[[last order date]]</li><li>[[grade / size]]</li><li>[[packing]]</li></ul></details><details open><summary>/for-buyers/</summary><ul class="placeholder-list"><li>[[lead time in weeks]]</li></ul></details><details open><summary>/for-suppliers/</summary><ul class="placeholder-list"><li>[[confirm the checks listed here]]</li><li>[[accepted schemes]]</li></ul></details><details open><summary>/how-it-works/</summary><ul class="placeholder-list"><li>[[Confirm sampling plan, methods, limits and acceptance criteria with the inspection agency]]</li><li>[[confirmed independent agency]]</li><li>Fumigation certificate [[if required]]</li><li>Health certificate [[if required]]</li><li>CIF insurance document [[confirm LC requirements]]</li></ul></details><details open><summary>/products/</summary><ul class="placeholder-list"><li>[[grade / size]]</li><li>[[packing]]</li><li>[[confirm approved Egyptian Medjool supplier list]]</li></ul></details><details open><summary>/products/egyptian-medjool-dates/</summary><ul class="placeholder-list"><li>[[Nhava Sheva / Mundra]]</li><li>[[origin region]]</li><li>[[grade]]</li><li>[[g/fruit or count/kg]]</li><li>[[moisture specification]]</li><li>[[carton weight and inner pack]]</li><li>[[shelf life]]</li><li>[[storage conditions]]</li><li>[[harvest window; confirm Sep–Nov]]</li><li>[[confirm LC at sight]]</li><li>[[lead time from LC opening]]</li><li>[[Confirm sampling plan, test methods and acceptance limits with inspection agency]]</li><li>Fumigation certificate [[if required]]</li><li>Health certificate [[if required]]</li><li>CIF insurance document [[confirm LC requirements]]</li></ul></details><details open><summary>/about/</summary><ul class="placeholder-list"><li>[[Founder photo]]</li><li>[[Founder name]]</li><li>[[Founder biography and preferred presentation]]</li><li>[[Full Rohtak correspondence address]]</li><li>[[legal entity name]]</li><li>[[founding date]]</li><li>[[CIN, if applicable]]</li><li>[[SJD IEC, if held]]</li><li>[[GSTIN]]</li><li>[[Udyam registration, if held]]</li><li>[[SJD FSSAI licence, if held]]</li><li>[[certificates held, issuer and number; or none]]</li></ul></details><details open><summary>/rfq/</summary><ul class="placeholder-list"><li>[[reply time in working days]]</li></ul></details><details open><summary>/suppliers/apply/</summary><ul class="placeholder-list"><li>[[reply time in working days]]</li></ul></details><details open><summary>/contact/</summary><ul class="placeholder-list"><li>[[Confirm India desk phone label]]</li><li>[[Confirm WhatsApp contact role and location]]</li><li>[[Full Rohtak address]]</li><li>[[working hours and time zone]]</li></ul></details><details open><summary>/faq/</summary><ul class="placeholder-list"><li>[[confirmed supplier audit criteria]]</li><li>[[lead time in weeks]]</li><li>[[Nhava Sheva / Mundra — confirm port]]</li></ul></details><details open><summary>/privacy/</summary><ul class="placeholder-list"><li>[[policy effective date]]</li><li>[[legal entity name]]</li><li>[[legal entity and grievance contact details]]</li><li>[[confirm hosting, Supabase region, email and spam protection providers]]</li><li>[[retention period and deletion procedure]]</li><li>[[confirm provider regions and transfer arrangements]]</li><li>[[grievance response period]]</li><li>[[confirm process]]</li><li>[[confirm final privacy operations and legal review]]</li></ul></details><details open><summary>/terms/</summary><ul class="placeholder-list"><li>[[policy effective date]]</li><li>[[legal entity name]]</li><li>[[full registered address]]</li><li>[[confirm governing law and jurisdiction]]</li><li>[[Complete legal entity, address, effective date, jurisdiction and legal review before launch]]</li></ul></details><details open><summary>/thank-you/ — successful submission and matching autoresponder</summary><ul class="placeholder-list"><li>[[reply time in working days]]</li></ul></details><details open><summary>Shared configuration and optional assets</summary><ul class="placeholder-list"><li>[[Supabase project and form endpoint]]</li><li>[[Verified email sender and Resend secret]]</li><li>[[Turnstile site and secret keys]]</li><li>[[Plausible site script URL and event goals]]</li><li>[[Operational owner for email failures and bounces]]</li><li>[[Final privacy version and retention/deletion process]]</li><li>[[Redacted inspection report and CHA checklist — hidden until supplied]]</li><li>[[Authentic packing-house, carton and inspection photos — optional]]</li><li>[[Any future categories to collect interest in — not a live catalogue]]</li><li>[[Actual supplier audit evidence before launch]]</li></ul></details><p>Additional publication choices: fee percentage (hidden by default); measured savings (omitted until deliveries support it); optional named bank and inspection agency (no name published without confirmation). Future categories and importer-of-record support remain interest-only.</p></section>
+</main></body></html>
