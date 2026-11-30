@@ -36,6 +36,8 @@ jobs:
         env:
           BASE_PATH: /
           SITE_URL: https://sjdtradehouse.com
+          # Use the runner's Chrome, whose AppArmor profile supports its sandbox.
+          PUPPETEER_EXECUTABLE_PATH: /opt/google/chrome/chrome
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_FORM_ENDPOINT: ${{ secrets.VITE_FORM_ENDPOINT }}
           VITE_TURNSTILE_SITE_KEY: ${{ secrets.VITE_TURNSTILE_SITE_KEY }}
