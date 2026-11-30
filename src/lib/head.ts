@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { company, faqs, pages } from "@/data/content";
 import { SITE_URL } from "./site";
+import { confirmed } from "./facts";
 
 export function useHead(path: string) {
   const page = pages[path] || pages["/404/"];
@@ -102,7 +103,7 @@ export function useHead(path: string) {
           ([q, a]) => ({
             "@type": "Question",
             name: q,
-            acceptedAnswer: { "@type": "Answer", text: a },
+            acceptedAnswer: { "@type": "Answer", text: confirmed(a) },
           }),
         ),
       });

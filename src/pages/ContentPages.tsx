@@ -10,7 +10,15 @@ import {
   MessageCircle,
   Sprout,
 } from "lucide-react";
-import { company, documents, inspection, roles, specs } from "@/data/content";
+import {
+  company,
+  documents,
+  heritage,
+  inspection,
+  roles,
+  specs,
+} from "@/data/content";
+import { confirmed, fact, isPending } from "@/lib/facts";
 import { asset, href, track } from "@/lib/site";
 import {
   Button,
@@ -21,9 +29,23 @@ import {
   FinalCTA,
   MoneyFlow,
   PageIntro,
+  Star,
   Timeline,
 } from "@/components/UI";
 import { EnquiryForm } from "@/components/EnquiryForm";
+
+/** "Reply within …" only once the reply promise has been agreed. */
+function ReplyTime() {
+  return isPending(company.responseTime) ? null : (
+    <p>Reply within {company.responseTime}.</p>
+  );
+}
+
+/** A note that only appears when at least one sentence is confirmed. */
+function ConfirmedNote({ text }: { text: string }) {
+  const shown = confirmed(text);
+  return shown ? <p className="note">{shown}</p> : null;
+}
 
 export function BuyersPage() {
   return (
@@ -37,12 +59,12 @@ export function BuyersPage() {
       </PageIntro>
       <section className="section">
         <div className="container two-col">
-          <div>
+          <div className="reveal">
             <Eyebrow>START WITH THE LANDED COST</Eyebrow>
             <h2>
               Know what your next
               <br />
-              container will cost.
+              <em>container will cost.</em>
             </h2>
             <p>
               Buying from the packer removes trading layers. We help you compare
@@ -56,7 +78,7 @@ export function BuyersPage() {
             </p>
             <Button>Get a quote for your requirement</Button>
           </div>
-          <aside className="paper-card">
+          <aside className="paper-card reveal">
             <h3>What you get with SJD</h3>
             <CheckList
               items={[
@@ -74,28 +96,38 @@ export function BuyersPage() {
       </section>
       <section className="section tinted">
         <div className="container">
-          <Eyebrow>BEFORE THE FIRST ORDER</Eyebrow>
-          <h2>
-            You bring the import credentials.
-            <br />
-            We coordinate the rest.
-          </h2>
+          <div className="section-heading reveal">
+            <div>
+              <Eyebrow>BEFORE THE FIRST ORDER</Eyebrow>
+              <h2>
+                You bring the import credentials.
+                <br />
+                <em>We coordinate the rest.</em>
+              </h2>
+            </div>
+          </div>
           <div className="three-col info-cards">
-            <article>
-              <FileCheck2 />
+            <article className="reveal">
+              <span className="icon-ring">
+                <FileCheck2 size={22} strokeWidth={1.4} />
+              </span>
               <h3>Your IEC</h3>
               <p>A valid Importer Exporter Code (IEC) in the buyer’s name.</p>
             </article>
-            <article>
-              <ClipboardCheck />
+            <article className="reveal">
+              <span className="icon-ring">
+                <ClipboardCheck size={22} strokeWidth={1.4} />
+              </span>
               <h3>Your food import licence</h3>
               <p>
                 A valid Food Safety and Standards Authority of India (FSSAI)
                 import licence.
               </p>
             </article>
-            <article>
-              <Landmark />
+            <article className="reveal">
+              <span className="icon-ring">
+                <Landmark size={22} strokeWidth={1.4} />
+              </span>
               <h3>Your issuing bank</h3>
               <p>
                 A bank that can issue the agreed LC in the supplier’s favour.
@@ -110,15 +142,19 @@ export function BuyersPage() {
       </section>
       <section className="section">
         <div className="container">
-          <div className="section-heading">
+          <div className="section-heading reveal">
             <div>
               <Eyebrow>YOUR ORDER, STEP BY STEP</Eyebrow>
-              <h2>A process you can follow.</h2>
+              <h2>
+                A process <em>you can follow.</em>
+              </h2>
             </div>
             <p>
               Expected LC-to-delivery timeline:
               <br />
-              <strong>[[lead time in weeks]]</strong>
+              <strong>
+                {fact("[[lead time in weeks]]", "Set out in your quote")}
+              </strong>
               <br />
               Confirmed for your lot and sailing.
             </p>
@@ -139,12 +175,12 @@ export function BuyersPage() {
       </section>
       <section className="section">
         <div className="container faq-grid">
-          <div>
+          <div className="faq-intro">
             <Eyebrow>BUYING WITH CONFIDENCE</Eyebrow>
             <h2>
               Questions before
               <br />
-              your first order?
+              <em>your first order?</em>
             </h2>
           </div>
           <FAQ />
@@ -154,6 +190,9 @@ export function BuyersPage() {
     </>
   );
 }
+
+const auditCriteria = "[[confirm the checks listed here]]";
+const supplierList = "[[confirm approved Egyptian Medjool supplier list]]";
 
 export function SuppliersPage() {
   return (
@@ -176,8 +215,10 @@ export function SuppliersPage() {
       </PageIntro>
       <section className="section">
         <div className="container three-col info-cards">
-          <article>
-            <Globe2 />
+          <article className="reveal">
+            <span className="icon-ring">
+              <Globe2 size={22} strokeWidth={1.4} />
+            </span>
             <h2>Serious Indian enquiries</h2>
             <p>
               We check the buyer’s Goods and Services Tax Identification Number
@@ -185,8 +226,10 @@ export function SuppliersPage() {
               deal.
             </p>
           </article>
-          <article>
-            <FileCheck2 />
+          <article className="reveal">
+            <span className="icon-ring">
+              <FileCheck2 size={22} strokeWidth={1.4} />
+            </span>
             <h2>Prepare for India early</h2>
             <p>
               Labels, food import requirements and plant quarantine documents
@@ -194,8 +237,10 @@ export function SuppliersPage() {
               claims.
             </p>
           </article>
-          <article>
-            <Landmark />
+          <article className="reveal">
+            <span className="icon-ring">
+              <Landmark size={22} strokeWidth={1.4} />
+            </span>
             <h2>Direct, documented payment</h2>
             <p>
               The buyer’s LC is in your favour. You contract with the buyer and
@@ -206,26 +251,24 @@ export function SuppliersPage() {
       </section>
       <section className="section tinted">
         <div className="container two-col">
-          <div>
+          <div className="reveal">
             <Eyebrow>SUPPLIER ONBOARDING</Eyebrow>
             <h2>
               A good product needs
-              <br />a clear paper trail.
+              <br />
+              <em>a clear paper trail.</em>
             </h2>
             <p>
               We start with Egyptian Medjool packers. Approval depends on an
               audit and sample review. Applying does not mean a supplier is
               approved or an order is confirmed.
             </p>
-            <p>
-              Proposed audit criteria:{" "}
-              <span className="placeholder">
-                [[confirm the checks listed here]]
-              </span>
-              .
-            </p>
+            {!isPending(auditCriteria) && (
+              <p>Proposed audit criteria: {auditCriteria}.</p>
+            )}
           </div>
-          <div className="paper-card">
+          <div className="paper-card reveal">
+            <h3>What we look for</h3>
             <CheckList
               items={[
                 "Valid export licence and verifiable business identity.",
@@ -242,12 +285,12 @@ export function SuppliersPage() {
       </section>
       <section className="section">
         <div className="container two-col">
-          <div>
+          <div className="reveal">
             <Eyebrow>INDIA REQUIREMENTS</Eyebrow>
             <h2>
               Check the details
               <br />
-              before the order.
+              <em>before the order.</em>
             </h2>
             <p>
               A licensed customs broker (CHA) reviews the document set and label
@@ -263,20 +306,17 @@ export function SuppliersPage() {
               See the document checklist
             </a>
           </div>
-          <aside className="paper-card dark-card">
+          <aside className="paper-card dark-card on-dark reveal">
             <Eyebrow>YOUR SERVICE FEE</Eyebrow>
             <h2>
               Agreed before
               <br />
-              the introduction.
+              <em>the introduction.</em>
             </h2>
             <p>Both sides pay SJD a disclosed service fee.</p>
-            <p>
-              <strong>
-                Half when the buyer’s LC opens.
-                <br />
-                Half at loading.
-              </strong>
+            <p className="fee-milestones">
+              <strong>Half when the buyer’s LC opens.</strong>
+              <strong>Half at loading.</strong>
             </p>
             <p>
               The written agreement sets the amount, milestones and treatment of
@@ -286,16 +326,19 @@ export function SuppliersPage() {
           </aside>
         </div>
       </section>
-      <section className="final-cta">
-        <div className="container">
-          <div>
-            <Eyebrow>BUILD A WORKING RELATIONSHIP</Eyebrow>
-            <h2>Let’s start with your product.</h2>
-            <p>Share your grades, packing, capacity and export experience.</p>
-          </div>
-          <Button to="/suppliers/apply/">Become a supplier</Button>
-        </div>
-      </section>
+      <FinalCTA
+        eyebrow="BUILD A WORKING RELATIONSHIP"
+        title={
+          <>
+            Let’s start
+            <br />
+            <em>with your product.</em>
+          </>
+        }
+        text="Share your grades, packing, capacity and export experience."
+        label="Become a supplier"
+        to="/suppliers/apply/"
+      />
     </>
   );
 }
@@ -315,10 +358,16 @@ export function ProcessPage() {
       </PageIntro>
       <section className="section">
         <div className="container">
-          <Eyebrow>THE EIGHT STEPS</Eyebrow>
-          <h2>From enquiry to clearance.</h2>
+          <div className="section-heading reveal">
+            <div>
+              <Eyebrow>THE EIGHT STEPS</Eyebrow>
+              <h2>
+                From enquiry <em>to clearance.</em>
+              </h2>
+            </div>
+          </div>
           <Timeline />
-          <figure className="logistics-photo">
+          <figure className="logistics-photo on-dark reveal">
             <img
               src={asset("images/Shipping.webp")}
               width="612"
@@ -331,7 +380,7 @@ export function ProcessPage() {
               <h2>
                 One person keeping
                 <br />
-                the moving parts together.
+                <em>the moving parts together.</em>
               </h2>
               <p>Supplier. Inspector. Shipping line. Your customs broker.</p>
               <small>
@@ -343,9 +392,15 @@ export function ProcessPage() {
       </section>
       <section className="section tinted">
         <div className="container">
-          <Eyebrow>RESPONSIBILITIES, IN WRITING</Eyebrow>
-          <h2>Who does what.</h2>
-          <div className="table-wrap">
+          <div className="section-heading reveal">
+            <div>
+              <Eyebrow>RESPONSIBILITIES, IN WRITING</Eyebrow>
+              <h2>
+                Who <em>does what.</em>
+              </h2>
+            </div>
+          </div>
+          <div className="table-wrap reveal">
             <table>
               <caption>Responsibilities for each sourcing transaction</caption>
               <thead>
@@ -368,12 +423,12 @@ export function ProcessPage() {
       </section>
       <section className="section">
         <div className="container two-col">
-          <div>
+          <div className="reveal">
             <Eyebrow>QUALITY BEFORE LOADING</Eyebrow>
             <h2>
               Check the container.
               <br />
-              Test the lot.
+              <em>Test the lot.</em>
             </h2>
             <p>
               Every container is independently inspected and lab-tested against
@@ -381,17 +436,14 @@ export function ProcessPage() {
               proposed scope includes:
             </p>
             <CheckList items={inspection} />
-            <p className="note">
-              [[Confirm sampling plan, methods, limits and acceptance criteria
-              with the inspection agency]]. The selected agency is [[confirmed
-              independent agency]].
-            </p>
+            <ConfirmedNote text="[[Confirm sampling plan, methods, limits and acceptance criteria with the inspection agency]]. The selected agency is [[confirmed independent agency]]." />
           </div>
-          <div id="documents">
+          <div id="documents" className="reveal">
             <Eyebrow>THE DOCUMENT SET</Eyebrow>
             <h2>
               A checklist before
-              <br />a commitment.
+              <br />
+              <em>a commitment.</em>
             </h2>
             <p>
               The licensed customs broker (CHA) checks applicability and the
@@ -409,12 +461,16 @@ export function ProcessPage() {
       </section>
       <section className="section tinted">
         <div className="container">
-          <Eyebrow>FOLLOW THE MONEY</Eyebrow>
-          <h2>
-            Direct payment.
-            <br />
-            Separate service fees.
-          </h2>
+          <div className="section-heading reveal">
+            <div>
+              <Eyebrow>FOLLOW THE MONEY</Eyebrow>
+              <h2>
+                Direct payment.
+                <br />
+                <em>Separate service fees.</em>
+              </h2>
+            </div>
+          </div>
           <MoneyFlow />
           <div className="note">
             <strong>Make the inspection condition explicit.</strong>
@@ -444,8 +500,8 @@ const productRecords = [
     category: "Dates",
     status: "Available now",
     origin: "Egypt",
-    grade: "[[grade / size]]",
-    pack: "[[packing]]",
+    grade: fact("[[grade / size]]", "Agreed per order"),
+    pack: fact("[[packing]]", "To your requirement"),
     to: "/products/egyptian-medjool-dates/",
   },
 ];
@@ -499,7 +555,7 @@ export function ProductsPage() {
           <div className="catalog-grid" aria-live="polite">
             {records.map((p) => (
               <article className="product-card" key={p.name}>
-                <a href={href(p.to)}>
+                <a href={href(p.to)} tabIndex={-1} aria-hidden="true">
                   <img
                     src={asset("images/Medjool_Dates.webp")}
                     alt="Whole Medjool dates with rich brown skins"
@@ -543,15 +599,15 @@ export function ProductsPage() {
               </article>
             ))}
             {status !== "Available now" && category === "All categories" && (
-              <article className="request-card">
+              <article className="request-card on-dark">
                 <div className="request-icon">
-                  <Sprout size={40} strokeWidth={1.2} />
+                  <Sprout size={34} strokeWidth={1.2} />
                 </div>
                 <span className="status-tag neutral">On request</span>
                 <h2>
                   Tell us what
                   <br />
-                  you need.
+                  <em>you need.</em>
                 </h2>
                 <p>
                   Have another food sourcing requirement? Share the product,
@@ -571,8 +627,10 @@ export function ProductsPage() {
             )}
           </div>
           <p className="small-note">
-            Named audited supplier list: [[confirm approved Egyptian Medjool
-            supplier list]]. No other category is presented as available.
+            {isPending(supplierList)
+              ? "Supplier identities are shared after the service agreements are signed."
+              : `Named audited supplier list: ${supplierList}.`}{" "}
+            No other category is presented as available.
           </p>
         </div>
       </section>
@@ -584,35 +642,37 @@ export function ProductsPage() {
 export function ProductPage() {
   return (
     <>
-      <section className="product-hero">
+      <section className="product-hero on-dark">
         <div className="container">
           <nav className="breadcrumbs" aria-label="Breadcrumb">
             <a href={href("/")}>Home</a>
-            <span>/</span>
+            <Star />
             <a href={href("/products/")}>Products</a>
-            <span>/</span>
+            <Star />
             <span>Egyptian Medjool</span>
           </nav>
           <div className="two-col">
             <div className="product-hero-image">
-              <img
-                src={asset("images/Medjool_Dates.webp")}
-                alt="Close-up of whole Medjool dates showing their wrinkled skins"
-                width="760"
-                height="507"
-                fetchPriority="high"
-              />
+              <div className="arch">
+                <img
+                  src={asset("images/Medjool_Dates.webp")}
+                  alt="Close-up of whole Medjool dates showing their wrinkled skins"
+                  width="760"
+                  height="507"
+                  fetchPriority="high"
+                />
+              </div>
               <span className="photo-note">
                 Product photograph · final grade confirmed per lot
               </span>
             </div>
-            <div>
+            <div className="product-hero-copy">
               <Eyebrow>EGYPT / DATES</Eyebrow>
               <span className="status-tag">Available now</span>
               <h1>
                 Egyptian
                 <br />
-                Medjool dates.
+                <em>Medjool dates.</em>
               </h1>
               <p className="lead">
                 Origin-direct sourcing for Indian bulk buyers. A defined lot, an
@@ -627,24 +687,25 @@ export function ProductPage() {
                 </span>
               </div>
               <p>
-                Cost, insurance and freight (CIF) to [[Nhava Sheva / Mundra]].
+                Cost, insurance and freight (CIF) to{" "}
+                {fact("[[Nhava Sheva / Mundra]]", "a named Indian port")}.
                 Payment by letter of credit (LC), directly to the supplier.
               </p>
               <a className="button" href="#product-rfq">
-                Get today’s CIF quote
+                <span>Get today’s CIF quote</span>
               </a>
             </div>
           </div>
         </div>
       </section>
       <section className="section">
-        <div className="container two-col">
-          <div>
+        <div className="container two-col spec-layout">
+          <div className="reveal">
             <Eyebrow>AGREE THE DETAIL</Eyebrow>
             <h2>
               The specification
               <br />
-              comes first.
+              <em>comes first.</em>
             </h2>
             <p>
               Each order is agreed against a written specification. These
@@ -657,15 +718,15 @@ export function ProductPage() {
               quote confirms the destination and charges.
             </p>
           </div>
-          <div className="table-wrap">
+          <div className="table-wrap spec-sheet reveal">
             <table className="spec-table">
               <caption>Egyptian Medjool product specification</caption>
               <tbody>
-                {specs.map(([k, v]) => (
+                {specs.map(([k, v, pending]) => (
                   <tr key={k}>
                     <th scope="row">{k}</th>
-                    <td className={v.includes("[[") ? "placeholder" : ""}>
-                      {v}
+                    <td className={isPending(v) ? "pending" : ""}>
+                      {fact(v, pending)}
                     </td>
                   </tr>
                 ))}
@@ -676,26 +737,22 @@ export function ProductPage() {
       </section>
       <section className="section tinted">
         <div className="container two-col">
-          <div>
+          <div className="reveal">
             <Eyebrow>INSPECTION & LAB TESTING</Eyebrow>
             <h2>
               Every container.
               <br />
-              Before loading.
+              <em>Before loading.</em>
             </h2>
             <CheckList items={inspection} />
-            <p className="note">
-              [[Confirm sampling plan, test methods and acceptance limits with
-              inspection agency]]. A passing inspection certificate must be
-              included in the LC document conditions.
-            </p>
+            <ConfirmedNote text="[[Confirm sampling plan, test methods and acceptance limits with inspection agency]]. A passing inspection certificate must be included in the LC document conditions." />
           </div>
-          <div>
+          <div className="reveal">
             <Eyebrow>DOCUMENTS</Eyebrow>
             <h2>
               Prepared for
               <br />
-              the Indian port.
+              <em>the Indian port.</em>
             </h2>
             <CheckList items={documents} />
           </div>
@@ -703,8 +760,10 @@ export function ProductPage() {
       </section>
       <section className="section">
         <div className="container">
-          <div className="compliance-note">
-            <FileCheck2 size={31} />
+          <div className="compliance-note reveal">
+            <span className="icon-ring">
+              <FileCheck2 size={24} strokeWidth={1.4} />
+            </span>
             <div>
               <h2>India compliance, checked up front.</h2>
               <p>
@@ -728,9 +787,11 @@ export function ProductPage() {
       </section>
       <section id="product-rfq" className="section tinted">
         <div className="container form-layout">
-          <div>
+          <div className="form-aside">
             <Eyebrow>YOUR LOT. YOUR QUOTE.</Eyebrow>
-            <h2>Get today’s CIF quote.</h2>
+            <h2>
+              Get today’s <em>CIF quote.</em>
+            </h2>
             <p>
               Tell us the grade, volume and arrival month. The product is
               already selected.
@@ -744,7 +805,23 @@ export function ProductPage() {
   );
 }
 
+const companyFacts = [
+  ["Legal name", "[[legal entity name]]"],
+  ["Established", "[[founding date]]"],
+  ["Corporate Identity Number (CIN)", "[[CIN, if applicable]]"],
+  ["Importer Exporter Code (IEC)", "[[SJD IEC, if held]]"],
+  ["Goods and Services Tax Identification Number (GSTIN)", "[[GSTIN]]"],
+  ["Udyam", "[[Udyam registration, if held]]"],
+  [
+    "Food Safety and Standards Authority of India (FSSAI)",
+    "[[SJD FSSAI licence, if held]]",
+  ],
+  ["Other credentials", "[[certificates held, issuer and number; or none]]"],
+];
+
 export function AboutPage() {
+  const registered = companyFacts.filter(([, v]) => !isPending(v));
+  const address = "[[Full Rohtak correspondence address]]";
   return (
     <>
       <PageIntro eyebrow="About" title="Good sourcing starts with clarity.">
@@ -755,13 +832,13 @@ export function AboutPage() {
         </p>
       </PageIntro>
       <section className="section">
-        <div className="container two-col">
-          <div>
+        <div className="container two-col about-story">
+          <div className="reveal">
             <Eyebrow>WHY SJD EXISTS</Eyebrow>
             <h2>
               Make origin buying
               <br />
-              easier to understand.
+              <em>easier to understand.</em>
             </h2>
             <p>
               Layers of trading, unclear specifications and late document checks
@@ -778,84 +855,84 @@ export function AboutPage() {
             </p>
             <Button to="/our-role/">Understand our role</Button>
           </div>
-          <aside className="founder-card">
-            <div className="founder-placeholder">
-              <span>[[Founder photo]]</span>
-            </div>
-            <h2>[[Founder name]]</h2>
-            <p className="eyebrow">FOUNDER · SJD TRADEHOUSE</p>
-            <p>[[Founder biography and preferred presentation]]</p>
-          </aside>
+          <figure className="heritage-print reveal">
+            <span className="frame">
+              <img
+                src={asset(heritage.print)}
+                width="960"
+                height="760"
+                alt={heritage.alt}
+                loading="lazy"
+              />
+            </span>
+            <figcaption>
+              <strong>{heritage.caption}</strong>
+              <span>{heritage.credit}</span>
+            </figcaption>
+          </figure>
         </div>
       </section>
       <section className="section tinted">
         <div className="container two-col">
-          <div>
+          <div className="reveal">
             <Eyebrow>COMPANY FACTS</Eyebrow>
             <h2>
               A desk you can
               <br />
-              put a name to.
+              <em>put a name to.</em>
             </h2>
             <p>Based in {company.location}.</p>
-            <p>[[Full Rohtak correspondence address]]</p>
+            {!isPending(address) && <p>{address}</p>}
           </div>
-          <div className="table-wrap">
+          <div className="table-wrap reveal">
             <table>
               <caption>SJD Tradehouse company details</caption>
               <tbody>
                 {[
-                  ["Legal name", "[[legal entity name]]"],
-                  ["Established", "[[founding date]]"],
-                  ["Corporate Identity Number (CIN)", "[[CIN, if applicable]]"],
-                  ["Importer Exporter Code (IEC)", "[[SJD IEC, if held]]"],
-                  [
-                    "Goods and Services Tax Identification Number (GSTIN)",
-                    "[[GSTIN]]",
-                  ],
-                  ["Udyam", "[[Udyam registration, if held]]"],
-                  [
-                    "Food Safety and Standards Authority of India (FSSAI)",
-                    "[[SJD FSSAI licence, if held]]",
-                  ],
-                  [
-                    "Other credentials",
-                    "[[certificates held, issuer and number; or none]]",
-                  ],
+                  ["Base", company.location],
+                  ["Email", company.email],
+                  ["India contact", company.phoneDisplay],
+                  ["WhatsApp", company.whatsappDisplay],
+                  ...registered,
                 ].map(([a, b]) => (
                   <tr key={a}>
                     <th scope="row">{a}</th>
-                    <td className="placeholder">{b}</td>
+                    <td>{b}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
-            <p className="small-note">
-              CIN: Corporate Identity Number. IEC: Importer Exporter Code.
-              GSTIN: Goods and Services Tax Identification Number. FSSAI: Food
-              Safety and Standards Authority of India. Buyer import licences
-              remain the buyer’s responsibility.
-            </p>
+            {registered.length > 0 && (
+              <p className="small-note">
+                CIN: Corporate Identity Number. IEC: Importer Exporter Code.
+                GSTIN: Goods and Services Tax Identification Number. FSSAI:
+                Food Safety and Standards Authority of India. Buyer import
+                licences remain the buyer’s responsibility.
+              </p>
+            )}
           </div>
         </div>
       </section>
       <section className="section">
-        <div className="container three-col info-cards">
-          <article>
+        <div className="container three-col info-cards values">
+          <article className="reveal">
+            <span className="value-number">I</span>
             <h2>Quality first.</h2>
             <p>
               Agree the specification. Inspect and test the lot. Resolve a
               failed check before loading.
             </p>
           </article>
-          <article>
+          <article className="reveal">
+            <span className="value-number">II</span>
             <h2>Real counterparties.</h2>
             <p>
               Audited suppliers and checked buyer credentials. No invented leads
               or unsupported endorsements.
             </p>
           </article>
-          <article>
+          <article className="reveal">
+            <span className="value-number">III</span>
             <h2>Disclosed fees.</h2>
             <p>
               Both sides know what SJD earns and when. Service terms are agreed
@@ -870,6 +947,8 @@ export function AboutPage() {
 }
 
 export function ContactPage() {
+  const address = "[[Full Rohtak address]]";
+  const hours = "[[working hours and time zone]]";
   return (
     <>
       <PageIntro eyebrow="Contact" title="Talk to the sourcing desk.">
@@ -882,12 +961,12 @@ export function ContactPage() {
         <div className="container form-layout">
           <div className="contact-details">
             <div>
-              <Mail />
+              <Mail strokeWidth={1.4} />
               <h2>Email</h2>
               <a href={"mailto:" + company.email}>{company.email}</a>
             </div>
             <div>
-              <Phone />
+              <Phone strokeWidth={1.4} />
               <h2>India contact</h2>
               <a
                 href={"tel:" + company.phone}
@@ -895,10 +974,9 @@ export function ContactPage() {
               >
                 {company.phoneDisplay}
               </a>
-              <p>[[Confirm India desk phone label]]</p>
             </div>
             <div>
-              <MessageCircle />
+              <MessageCircle strokeWidth={1.4} />
               <h2>WhatsApp contact</h2>
               <a
                 href={company.whatsapp}
@@ -906,16 +984,17 @@ export function ContactPage() {
               >
                 {company.whatsappDisplay}
               </a>
-              <p>[[Confirm WhatsApp contact role and location]]</p>
             </div>
             <div>
-              <MapPin />
+              <MapPin strokeWidth={1.4} />
               <h2>Rohtak, Haryana, India</h2>
-              <p>
-                [[Full Rohtak address]]
-                <br />
-                Hours: [[working hours and time zone]]
-              </p>
+              {(!isPending(address) || !isPending(hours)) && (
+                <p>
+                  {!isPending(address) && address}
+                  {!isPending(address) && !isPending(hours) && <br />}
+                  {!isPending(hours) && <>Hours: {hours}</>}
+                </p>
+              )}
               <a
                 className="text-link"
                 href="https://www.google.com/maps/search/?api=1&query=Rohtak%2C%20Haryana%2C%20India"
@@ -924,13 +1003,12 @@ export function ContactPage() {
               >
                 View Rohtak on the map
               </a>
-              <p className="small-note">
-                City location only. Exact address awaits confirmation.
-              </p>
             </div>
           </div>
-          <div>
-            <h2>Send a message.</h2>
+          <div className="contact-form">
+            <h2>
+              Send <em>a message.</em>
+            </h2>
             <p>
               Looking for a price?{" "}
               <a href={href("/rfq/")}>Use the quote form</a> to send the
@@ -942,12 +1020,12 @@ export function ContactPage() {
       </section>
       <section className="section tinted">
         <div className="container map-layout">
-          <div>
+          <div className="reveal">
             <Eyebrow>OUR BASE</Eyebrow>
             <h2>
               Rohtak.
               <br />
-              Connected to origin.
+              <em>Connected to origin.</em>
             </h2>
             <p>
               Our sourcing desk is based in Haryana, India. Contact numbers do
@@ -976,7 +1054,7 @@ export function FAQPage() {
       <section className="section">
         <div className="container narrow">
           <FAQ all />
-          <div className="note">
+          <div className="note future-note">
             <h2>Interested in a future service?</h2>
             <p>
               Importer-of-record support and new categories are planned, not
@@ -1016,7 +1094,8 @@ export function QuotePage() {
             <Eyebrow>BEFORE YOU START</Eyebrow>
             <h2>
               A few details.
-              <br />A useful quote.
+              <br />
+              <em>A useful quote.</em>
             </h2>
             <CheckList
               items={[
@@ -1038,7 +1117,7 @@ export function QuotePage() {
               CIF means cost, insurance and freight to the named port. Landed
               cost also includes applicable duties, taxes and local charges.
             </p>
-            <p>Reply within {company.responseTime}.</p>
+            <ReplyTime />
             <a
               className="text-link"
               href={company.whatsapp}
@@ -1065,12 +1144,12 @@ export function ApplyPage() {
       </PageIntro>
       <section className="section">
         <div className="container form-layout quote-layout">
-          <aside>
+          <aside className="form-aside">
             <Eyebrow>WHAT TO EXPECT</Eyebrow>
             <h2>
               A considered
               <br />
-              introduction.
+              <em>introduction.</em>
             </h2>
             <CheckList
               items={[
@@ -1085,7 +1164,7 @@ export function ApplyPage() {
               Both sides pay a disclosed service fee. Applying does not create a
               sales or service contract.
             </p>
-            <p>Reply within {company.responseTime}.</p>
+            <ReplyTime />
           </aside>
           <EnquiryForm kind="supplier" />
         </div>
@@ -1107,7 +1186,7 @@ export function RolePage() {
         </p>
       </PageIntro>
       <section className="section">
-        <div className="container narrow">
+        <div className="container narrow prose">
           <h2>What we coordinate</h2>
           <p>
             Supplier sourcing and auditing, buyer credential checks, commercial
@@ -1188,7 +1267,7 @@ export function LegalPage({ kind }: { kind: "privacy" | "terms" }) {
         </p>
       </PageIntro>
       <section className="section">
-        <article className="container narrow legal-copy">
+        <article className="container narrow legal-copy prose">
           {kind === "privacy" ? (
             <>
               <p>
@@ -1393,7 +1472,9 @@ export function ThankYouPage() {
         <div className="container narrow receipt">
           {receipt ? (
             <>
-              <ClipboardCheck size={40} />
+              <span className="icon-ring receipt-icon">
+                <ClipboardCheck size={28} strokeWidth={1.4} />
+              </span>
               <p className="eyebrow">YOUR REFERENCE</p>
               <h2 className="reference-number">{receipt.reference}</h2>
               <p>
@@ -1401,7 +1482,7 @@ export function ThankYouPage() {
                   ? "Your confirmation has been accepted by our email service. Check your inbox and spam folder."
                   : "Your enquiry is saved, but the email confirmation is still pending. Please keep this reference."}
               </p>
-              <p>Reply within {company.responseTime}.</p>
+              <ReplyTime />
               <p>
                 For follow-up, email{" "}
                 <a href={"mailto:" + company.email}>{company.email}</a>.

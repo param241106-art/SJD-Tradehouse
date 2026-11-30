@@ -19,6 +19,16 @@ export const campaign = {
   expires: "2027-02-08",
 };
 export const proof = { inspectionReport: "", chaChecklist: "" };
+
+// Historical photograph used as atmosphere. It is a public-domain print of
+// date palms in Egypt, not a picture of any SJD supplier.
+export const heritage = {
+  print: "images/Karnak_Date_Palms.webp",
+  backdrop: "images/Karnak_Date_Palms_bg.webp",
+  alt: "Nineteenth-century photograph of a grove of date palms at Karnak, Egypt",
+  caption: "Date palms at Karnak, Egypt.",
+  credit: "Félix Teynard, Karnak, 1851–52 · Public domain",
+};
 export const navigation = [
   ["For buyers", "/for-buyers/"],
   ["For suppliers", "/for-suppliers/"],
@@ -216,11 +226,11 @@ export const faqs = [
   ],
   [
     "How long does delivery take?",
-    "The expected period from LC opening to delivery is [[lead time in weeks]]. Your quote will confirm the lot, inspection schedule, sailing and destination before you commit.",
+    "Delivery time runs from LC opening and depends on the lot, the inspection schedule and the sailing. The expected period is [[lead time in weeks]]. Your quote confirms the lot, inspection schedule, sailing and destination before you commit.",
   ],
   [
     "Which Indian ports do you serve?",
-    "The first product is quoted CIF [[Nhava Sheva / Mundra — confirm port]]. CIF means cost, insurance and freight to the named port. Ask us about your required destination; availability is confirmed in the quote.",
+    "Quotes are cost, insurance and freight (CIF) to a named Indian port. The first product is quoted CIF [[Nhava Sheva / Mundra — confirm port]]. Ask us about your required destination; availability is confirmed in the quote.",
   ],
   [
     "Do you handle customs clearance?",
@@ -232,21 +242,34 @@ export const faqs = [
   ],
 ];
 
+// [label, value, wording shown while the value is still a [[placeholder]]]
 export const specs = [
-  ["Variety", "Medjool dates"],
-  ["Country of origin", "Egypt"],
-  ["Origin region", "[[origin region]]"],
-  ["Grade", "[[grade]]"],
-  ["Size", "[[g/fruit or count/kg]]"],
-  ["Moisture", "[[moisture specification]]"],
-  ["Packing", "[[carton weight and inner pack]]"],
-  ["Shelf life", "[[shelf life]]"],
-  ["Storage", "[[storage conditions]]"],
-  ["Harvest window", "[[harvest window; confirm Sep–Nov]]"],
-  ["Minimum order", "One 20 metric tonne (MT) container"],
-  ["Incoterm", "Cost, insurance and freight (CIF) [[Nhava Sheva / Mundra]]"],
-  ["Payment", "Letter of credit (LC); [[confirm LC at sight]]"],
-  ["Lead time", "[[lead time from LC opening]]"],
+  ["Variety", "Medjool dates", ""],
+  ["Country of origin", "Egypt", ""],
+  ["Origin region", "[[origin region]]", "Confirmed with your quote"],
+  ["Grade", "[[grade]]", "Agreed per order"],
+  ["Size", "[[g/fruit or count/kg]]", "Agreed per order"],
+  ["Moisture", "[[moisture specification]]", "Agreed per order"],
+  ["Packing", "[[carton weight and inner pack]]", "To your requirement"],
+  ["Shelf life", "[[shelf life]]", "Confirmed per lot"],
+  ["Storage", "[[storage conditions]]", "Confirmed per lot"],
+  [
+    "Harvest window",
+    "[[harvest window; confirm Sep–Nov]]",
+    "Confirmed per season",
+  ],
+  ["Minimum order", "One 20 metric tonne (MT) container", ""],
+  [
+    "Incoterm",
+    "Cost, insurance and freight (CIF) [[Nhava Sheva / Mundra]]",
+    "Cost, insurance and freight (CIF) to a named Indian port",
+  ],
+  [
+    "Payment",
+    "Letter of credit (LC); [[confirm LC at sight]]",
+    "Letter of credit (LC), direct to the supplier",
+  ],
+  ["Lead time", "[[lead time from LC opening]]", "Confirmed with your quote"],
 ];
 export const documents = [
   "Commercial invoice",
@@ -254,8 +277,8 @@ export const documents = [
   "Bill of lading",
   "Certificate of origin",
   "Phytosanitary certificate",
-  "Fumigation certificate [[if required]]",
-  "Health certificate [[if required]]",
+  "Fumigation certificate, where required",
+  "Health certificate, where required",
   "Independent inspection and lab report",
   "Insurance document for the agreed CIF shipment [[confirm LC requirements]]",
 ];

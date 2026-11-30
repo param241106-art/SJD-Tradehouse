@@ -1,12 +1,6 @@
-import {
-  CalendarDays,
-  Box,
-  Globe2,
-  ShieldCheck,
-  FileCheck2,
-  Sprout,
-} from "lucide-react";
-import { campaign, company, proof } from "@/data/content";
+import { Globe2, ShieldCheck, FileCheck2, Moon, Ship, Sprout } from "lucide-react";
+import { campaign, proof } from "@/data/content";
+import { fact, isPending } from "@/lib/facts";
 import { asset, href } from "@/lib/site";
 import {
   Button,
@@ -14,6 +8,7 @@ import {
   FAQ,
   FeeBlock,
   FinalCTA,
+  Seal,
   Timeline,
   TrustStrip,
   CheckList,
@@ -22,7 +17,7 @@ import {
 export function HomePage() {
   return (
     <>
-      <section className="hero">
+      <section className="hero on-dark">
         <div className="container hero-grid">
           <div className="hero-copy">
             <Eyebrow>FROM EGYPTIAN PACKERS. FOR INDIAN BUYERS.</Eyebrow>
@@ -44,40 +39,53 @@ export function HomePage() {
                 Supply to India
               </Button>
             </div>
-            <div className="hero-footnote">
-              <span>20 metric tonne (MT) containers</span>
-              <i />
-              <span>Direct letter of credit (LC) payment</span>
-            </div>
+            <ul className="hero-ledger">
+              <li>
+                <strong>20 MT</strong>
+                <span>Metric tonne (MT) containers</span>
+              </li>
+              <li>
+                <strong>Direct LC</strong>
+                <span>Letter of credit (LC) payment to the supplier</span>
+              </li>
+              <li>
+                <strong>One desk</strong>
+                <span>From enquiry to customs clearance</span>
+              </li>
+            </ul>
           </div>
           <div className="hero-visual">
+            <div className="hero-arch">
+              <img
+                className="hero-image"
+                src={asset("images/Medjool_Dates.webp")}
+                alt="Close-up of whole Medjool dates with naturally wrinkled brown skins"
+                width="760"
+                height="507"
+                fetchPriority="high"
+              />
+            </div>
             <div className="image-label">
-              <Sprout size={15} /> EGYPTIAN MEDJOOL
+              <Sprout size={14} strokeWidth={1.6} /> EGYPTIAN MEDJOOL
             </div>
-            <img
-              className="hero-image"
-              src={asset("images/Medjool_Dates.webp")}
-              alt="Close-up of whole Medjool dates with naturally wrinkled brown skins"
-              width="760"
-              height="507"
-              fetchPriority="high"
-            />
-            <div className="hero-photo-caption">
-              <span>ORIGIN / EGYPT</span>
-              <span>DESTINATION / INDIA</span>
-            </div>
+            <Seal />
             <div className="inspection-note">
               <span className="inspection-icon">
-                <ShieldCheck size={27} />
+                <ShieldCheck size={22} strokeWidth={1.5} />
               </span>
               <div>
                 <strong>Checked before it ships.</strong>
                 <span>
-                  Independent inspection & lab testing
-                  <br />
-                  on every container.
+                  Independent inspection & lab testing on every container.
                 </span>
               </div>
+            </div>
+            <div className="hero-route">
+              <span>ORIGIN / EGYPT</span>
+              <i aria-hidden="true">
+                <Ship size={15} strokeWidth={1.5} />
+              </i>
+              <span>DESTINATION / INDIA</span>
             </div>
           </div>
         </div>
@@ -87,25 +95,33 @@ export function HomePage() {
         Date.now() < new Date(campaign.expires).getTime() && (
           <div className="container">
             <aside className="season-banner">
-              <CalendarDays size={23} />
+              <span className="season-icon" aria-hidden="true">
+                <Moon size={19} strokeWidth={1.5} />
+              </span>
               <p>
                 <strong>Plan ahead for Ramadan 2027.</strong> Booking containers
-                now. Last orders by <span>{campaign.deadline}</span>.
+                now.
+                {!isPending(campaign.deadline) && (
+                  <> Last orders by {campaign.deadline}.</>
+                )}
               </p>
-              <a href={href("/rfq/?arrivalMonth=2027-01")}>
+              <a
+                className="text-link"
+                href={href("/rfq/?arrivalMonth=2027-01")}
+              >
                 Discuss your arrival date
               </a>
             </aside>
           </div>
         )}
-      <section className="section">
+      <section className="section problem-section">
         <div className="container problem-grid">
-          <div>
+          <div className="reveal">
             <Eyebrow>A SHORTER ROUTE TO A BETTER BUY</Eyebrow>
             <h2>
               Fewer layers.
               <br />
-              More clarity.
+              <em>More clarity.</em>
             </h2>
             <p className="lead">
               Your landed cost should pay for the product and the journey. Every
@@ -116,9 +132,9 @@ export function HomePage() {
             </a>
           </div>
           <div className="problem-rows">
-            <article>
-              <span>
-                <Globe2 size={23} />
+            <article className="reveal">
+              <span className="icon-ring">
+                <Globe2 size={22} strokeWidth={1.4} />
               </span>
               <div>
                 <h3>Buy from the packer</h3>
@@ -128,9 +144,9 @@ export function HomePage() {
                 </p>
               </div>
             </article>
-            <article>
-              <span>
-                <ShieldCheck size={23} />
+            <article className="reveal">
+              <span className="icon-ring">
+                <ShieldCheck size={22} strokeWidth={1.4} />
               </span>
               <div>
                 <h3>Know the lot before it leaves</h3>
@@ -140,9 +156,9 @@ export function HomePage() {
                 </p>
               </div>
             </article>
-            <article>
-              <span>
-                <FileCheck2 size={23} />
+            <article className="reveal">
+              <span className="icon-ring">
+                <FileCheck2 size={22} strokeWidth={1.4} />
               </span>
               <div>
                 <h3>Prepare for the Indian port</h3>
@@ -155,30 +171,32 @@ export function HomePage() {
           </div>
         </div>
       </section>
-      <section className="featured-section">
+      <section className="featured-section on-dark">
         <div className="container featured-grid">
           <a
-            className="featured-image"
+            className="featured-image reveal"
             href={href("/products/egyptian-medjool-dates/")}
           >
-            <img
-              src={asset("images/Medjool_Dates.webp")}
-              alt="Medjool dates shown close up for the bulk sourcing enquiry"
-              width="760"
-              height="507"
-              loading="lazy"
-            />
+            <span className="frame">
+              <img
+                src={asset("images/Medjool_Dates.webp")}
+                alt="Medjool dates shown close up for the bulk sourcing enquiry"
+                width="760"
+                height="507"
+                loading="lazy"
+              />
+            </span>
             <span className="photo-note">
               Product photograph · specifications confirmed per lot
             </span>
           </a>
-          <div className="featured-copy">
+          <div className="featured-copy reveal">
             <Eyebrow>OUR FIRST FOCUS</Eyebrow>
             <div className="product-heading">
               <h2>
                 Egyptian
                 <br />
-                Medjool dates.
+                <em>Medjool dates.</em>
               </h2>
               <span className="status-tag">Available now</span>
             </div>
@@ -197,11 +215,11 @@ export function HomePage() {
               </div>
               <div>
                 <dt>Grade & size</dt>
-                <dd>[[grade / size]]</dd>
+                <dd>{fact("[[grade / size]]", "Agreed per order")}</dd>
               </div>
               <div>
                 <dt>Packing</dt>
-                <dd>[[packing]]</dd>
+                <dd>{fact("[[packing]]", "To your requirement")}</dd>
               </div>
             </dl>
             <div className="button-row">
@@ -220,13 +238,13 @@ export function HomePage() {
       </section>
       <section className="section process-section">
         <div className="container">
-          <div className="section-heading">
+          <div className="section-heading reveal">
             <div>
               <Eyebrow>ONE DESK. THE WHOLE PROCESS.</Eyebrow>
               <h2>
                 From first enquiry
                 <br />
-                to customs clearance.
+                <em>to customs clearance.</em>
               </h2>
             </div>
             <p>
@@ -243,12 +261,12 @@ export function HomePage() {
       </section>
       <section className="section audience-section">
         <div className="container audience-grid">
-          <article>
+          <article className="audience-card on-dark reveal">
             <Eyebrow>FOR INDIAN BUYERS</Eyebrow>
             <h2>
               Your next container,
               <br />
-              with fewer unknowns.
+              <em>with fewer unknowns.</em>
             </h2>
             <CheckList
               items={[
@@ -259,12 +277,12 @@ export function HomePage() {
             />
             <Button to="/for-buyers/">Source with SJD</Button>
           </article>
-          <article>
+          <article className="audience-card reveal">
             <Eyebrow>FOR ORIGIN SUPPLIERS</Eyebrow>
             <h2>
               A clear route
               <br />
-              into India.
+              <em>into India.</em>
             </h2>
             <CheckList
               items={[
@@ -300,19 +318,19 @@ export function HomePage() {
           </div>
         </section>
       )}
-      <section className="section">
+      <section className="section fee-section tinted">
         <div className="container">
           <FeeBlock />
         </div>
       </section>
       <section className="section faq-section">
         <div className="container faq-grid">
-          <div>
+          <div className="faq-intro">
             <Eyebrow>BEFORE YOU ENQUIRE</Eyebrow>
             <h2>
               Clear answers.
               <br />
-              From the start.
+              <em>From the start.</em>
             </h2>
             <p>Buying through SJD, explained.</p>
             <a className="text-link" href={href("/faq/")}>

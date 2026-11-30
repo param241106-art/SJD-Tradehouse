@@ -50,7 +50,15 @@ Set `VITE_PLAUSIBLE_SCRIPT_URL` to the exact script URL supplied by the chosen P
 - `campaign.enabled`: turns the Ramadan banner off; its automatic expiry is 8 February 2027. The actual order deadline remains a placeholder.
 - `proof.inspectionReport` and `proof.chaChecklist`: both must contain actual redacted file URLs before the proof section appears.
 - `src/pages/ContentPages.tsx`: inner-page content and the extensible product record/category list.
-- The existing gold monogram and date photograph are retained. The port photograph is explicitly illustrative. No supplier facility, inspection or staff photo is fabricated. Genuine packing/inspection photos can be added when available.
+- `src/lib/facts.ts`: unconfirmed facts stay in the source as `[[placeholders]]`. Marketing pages show neutral fallback wording such as “Agreed per order” until a real value replaces the placeholder; sentences that depend on a missing fact are left out. Privacy and Terms still show their placeholders on purpose. The full list remains in `docs/placeholders.json`.
+- The existing gold monogram and date photograph are retained. `public/images/sjd-monogram*.webp` is a transparent cut-out of the monogram, made from `docs/brand/sjd-tradehouse-logo-original.jpg`. The port photograph is explicitly illustrative. `Karnak_Date_Palms*.webp` is Félix Teynard’s 1851–52 photograph of date palms at Karnak, Egypt (public domain; Getty Open Content / Library of Congress), used as atmosphere with an on-page credit, never as a supplier photo. No supplier facility, inspection or staff photo is fabricated. Genuine packing/inspection photos can be added when available.
+
+## Design system
+
+- Colours, type and spacing live as tokens on `:root` in `src/index.css`: deep forest, brushed gold and ivory. Text colour pairs meet WCAG AA.
+- Type is self-hosted (OFL): Cormorant Garamond for display, Manrope for reading. The fonts are preloaded in `index.html`.
+- Signature details: the arched photo frame, the rotating tagline seal, the logo’s four-point star as an ornament, gold hairlines, and italic gold second lines in headlines (`Headline` in `src/components/UI.tsx` italicises a title’s last sentence).
+- Motion is CSS only: entrance animations and scroll-linked reveals (`.reveal`, in browsers that support scroll-driven animation). Everything is static under `prefers-reduced-motion`, and `scripts/qa.mjs` audits that settled state.
 - No numeric goods price, savings figure, fee percentage, customer endorsement or unverified credential is published.
 
 ## Hosting and redirects

@@ -13,6 +13,11 @@ const internal = new Set();
 const copy = [];
 try {
   const page = await browser.newPage();
+  // Check the settled design: entrance and scroll-linked animations fade
+  // content in, and a half-faded element would skew the contrast checks.
+  await page.emulateMediaFeatures([
+    { name: "prefers-reduced-motion", value: "reduce" },
+  ]);
   await page.setRequestInterception(true);
   page.on("request", (req) =>
     req.url().startsWith(base) || req.url().startsWith("data:")
@@ -26,6 +31,19 @@ try {
     for (const route of routes) {
       await page.goto(base + route, { waitUntil: "networkidle0" });
       await page.waitForSelector("h1");
+      // Scroll through the page so lazy images load, then return to the top.
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.body.scrollHeight; y += 600) {
+          window.scrollTo({ top: y, behavior: "instant" });
+          await new Promise((r) => setTimeout(r, 40));
+        }
+        window.scrollTo({ top: 0, behavior: "instant" });
+      });
+      await page
+        .waitForFunction(() => [...document.images].every((i) => i.complete), {
+          timeout: 10000,
+        })
+        .catch(() => {});
       const data = await page.evaluate(() => ({
         h1: document.querySelectorAll("h1").length,
         title: document.title,
@@ -44,8 +62,13 @@ try {
         links: [...document.querySelectorAll("a[href]")].map((a) =>
           a.getAttribute("href"),
         ),
+        // A missing alt attribute or an image that failed to load is a defect.
+        // Decorative images correctly use an empty alt="".
         badImages: [...document.images]
-          .filter((i) => !i.alt || !i.complete || i.naturalWidth === 0)
+          .filter(
+            (i) =>
+              !i.hasAttribute("alt") || !i.complete || i.naturalWidth === 0,
+          )
           .map((i) => i.src),
         text:
           document.querySelector("main")?.innerText +
